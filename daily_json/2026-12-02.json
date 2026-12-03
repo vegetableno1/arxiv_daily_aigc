@@ -1,0 +1,1532 @@
+[
+    {
+        "title": "Does End-to-End Portfolio Optimization Always Need Constrained Decision-Focused Learning?",
+        "summary": "End-to-end portfolio learning trains a covariance model directly on the realized risk of the portfolio it produces. When an investor cannot sell short, it feels natural to train with the same long-only optimizer used in practice. We test whether this alignment actually helps or whether forbidding short sales instead blocks the learning signal. Because a long-only minimum-variance portfolio holds only a small fraction of the stocks in a large market, small changes to the predicted risk or correlations of excluded stocks do not move the weights; as a result, most entries of the covariance matrix receive zero direct gradient during training. We test this effect over 26 years of US equities (2000-2025, 1,000 stocks per rebalance), comparing identical covariance networks trained under three rules: unconstrained (allowing short sales), long-only, and an intermediate limit allowing short exposure of up to 5% of capital. When tested on long-only portfolios, all three networks achieve nearly the same risk, with unconstrained and long-only training differing by less than 1% in variance. When tested on long-short portfolios, however, the long-only-trained network performs poorly, increasing realized variance by about 30% and trailing in 24 of 26 years. Allowing a total short exposure of up to 5% of capital during just ten additional training epochs removes approximately half of this excess variance, with little change in long-only risk. Comparing the learned matrices on simple long-short stock spreads shows that long-only training distorts how the model prices market risk (high- versus low-beta stocks), an error that stays hidden while constraints clamp the weights and surfaces as soon as short sales are allowed. Training a single covariance network using the simple unconstrained formula therefore works across mandates without the extra cost or blind spots of constrained-optimization layers.",
+        "url": "http://arxiv.org/abs/2612.02021v1",
+        "published_date": "2026-12-01T15:23:33+00:00",
+        "updated_date": "2026-12-01T15:23:33+00:00",
+        "categories": [
+            "q-fin.PM",
+            "cs.LG",
+            "q-fin.ST"
+        ],
+        "authors": [
+            "Christian Abou Hamad",
+            "Dorian Delacour",
+            "Theodore Gourgues-Nassans",
+            "Carl Handouka",
+            "Lucien Pena",
+            "Christian Bongiorno"
+        ],
+        "relevance_score": 8,
+        "core_methodology": "The paper explores the effectiveness of end-to-end portfolio learning with different constraints (unconstrained, long-only, and intermediate short exposure limit) on training covariance models. It specifically examines whether aligning the training optimizer with the practical long-only constraint benefits performance or hinders learning signals by blocking gradients to excluded stocks.",
+        "data_sources": "The study uses 26 years of US equities data (2000-2025) with 1,000 stocks per rebalance.",
+        "alpha_potential": "The paper identifies that unconstrained training of covariance networks can generalize well across different portfolio mandates, including long-only and long-short portfolios. This approach avoids the blind spots and distortions introduced by constrained optimization layers, potentially offering more robust risk estimates and better performance in varied trading scenarios.",
+        "tags": [
+            "Portfolio Optimization",
+            "Covariance Learning",
+            "End-to-End Learning",
+            "Risk Management"
+        ],
+        "title_cn": "端到端投资组合优化是否始终需要约束性决策聚焦学习？",
+        "summary_cn": "该研究通过比较不同约束条件下的端到端投资组合学习，发现无约束训练的协方差网络在长-only和长短仓投资组合中均表现优异。尤其在长短仓测试中，长-only训练的模型表现不佳，而无约束训练能避免盲区并提升风险估计的准确性。这一发现为量化交易中的多策略应用提供了实用指导。"
+    },
+    {
+        "title": "One Forecast, One World: Adaptive Evidence Reasoning for Context-Aware Time Series Forecasting",
+        "summary": "Time series forecasting (TSF) is fundamental to decision-making across a wide range of real-world systems. Recent large language model (LLM)-driven TSF methods increasingly augment historical signals with richer contextual information, implicitly assuming that more information improves forecasting performance. However, our empirical investigation challenges this assumption, revealing substantial instance-level predictive heterogeneity: even within the same domain, evidence needs vary across forecasting instances. Uniform information enrichment may instead introduce redundancy, interference, and error propagation. Motivated by this observation, we reformulate LLM-driven TSF as an adaptive evidence reasoning process and propose AdaCast, a state-evolving agentic forecasting framework. AdaCast constructs a hierarchical candidate evidence space covering temporal features, evolution rules, and reasoning experiences, and maintains an explicit forecasting state through an adaptive reasoning loop that diagnoses evidence gaps and determines which evidence to retrieve, filter, integrate, and verify, as well as when to stop. By preparing broadly but reasoning selectively, AdaCast adapts evidence composition and reasoning to each forecasting instance. Extensive experiments demonstrate strong performance against competitive baselines, while further analyses validate adaptive evidence selection and stopping and reveal interpretable evidence utilization patterns. These results suggest that effective context-aware forecasting requires the right evidence for each forecasting instance, rather than simply more evidence. Our code is available at https://github.com/Xiaoyu-Tao/AdaCast.",
+        "url": "http://arxiv.org/abs/2612.01737v1",
+        "published_date": "2026-12-01T13:02:45+00:00",
+        "updated_date": "2026-12-01T13:02:45+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Mingyue Cheng",
+            "Xiaoyu Tao",
+            "Ze Guo",
+            "Qi Liu",
+            "Bokai Pan",
+            "Shangtong Ye",
+            "Shijin Wang",
+            "Enhong Chen"
+        ],
+        "relevance_score": 8,
+        "core_methodology": "AdaCast is a state-evolving agentic forecasting framework that adapts evidence retrieval, filtering, integration, and verification to each forecasting instance. It constructs a hierarchical candidate evidence space covering temporal features, evolution rules, and reasoning experiences, and uses an adaptive reasoning loop to dynamically adjust the evidence composition and reasoning process.",
+        "data_sources": "The paper does not explicitly mention specific financial data sources, but the methodology is designed for time series forecasting and can be applied to various financial time series datasets such as stock prices, market indices, or economic indicators.",
+        "alpha_potential": "The adaptive evidence reasoning process can potentially uncover unique predictive patterns in financial time series that are not captured by uniform information enrichment, leading to improved forecasting accuracy and better trading signals. The dynamic adjustment of evidence composition can help avoid redundancy and error propagation, which is critical in financial markets.",
+        "tags": [
+            "LLM-driven forecasting",
+            "adaptive evidence reasoning",
+            "time series forecasting"
+        ],
+        "title_cn": "一次预测，一个世界：面向上下文感知时间序列预测的自适应证据推理",
+        "summary_cn": "该研究提出的AdaCast框架通过自适应证据推理优化时间序列预测，能够动态调整信息检索和整合，避免冗余和干扰。在金融交易中，该方法有望提升对市场走势的预测准确性，特别适用于需要复杂上下文信息的多因素模型。"
+    },
+    {
+        "title": "Uniform Estimation of Portfolio Fourth Moments in a Basis of Sign Symmetry",
+        "summary": "We study uniform estimation of the portfolio fourth moment $m_4(w) = \\mathbb{E}\\langle w,x\\rangle^4$ over weights $w\\in\\mathbb{R}^n$ of $n$ assets from $T$ i.i.d. observations. Without structure, the minimax rate $\\sqrt{n/T}$ is attained only by exponential-time estimators, the sample cokurtosis tensor needs $T$ of order $n^2$ (sub-Gaussian case), and no polynomial-time procedure is known to succeed when $T$ is of order $n$. Motivated by even-core estimators, we analyze laws sign-symmetric in an orthogonal basis. In a known basis, normalizing $m_4(w)$ by the squared variance gives a quadratic form on the probability simplex, reducing uniform tensor control to entrywise matrix control: an $O(n^2T)$ median-of-means estimator attains uniform relative error $\\sqrt{μ\\log n/T}$ under eighth moments bounded by $μ$, matched by minimax lower bounds in $(n,T)$ for fixed $μ$ and jointly in $(n,μ,T)$ for $T\\geμ\\log n$. For an eigenbasis of an independent covariance estimate $\\widehatΣ$ in a factor model with $r$ sign-symmetric factors and a rotation-invariant bulk, only the $r$ factor directions matter, adding error $\\sqrt{μ_* r}\\|\\widehatΣ-Σ\\|_{\\mathrm{op}}/g$ on the scale $\\|Σ\\|_{\\mathrm{op}}^2\\|w\\|^4$ ($g$ the eigengap). A one-factor Gaussian lower bound of order $\\sqrt{nσ^2/(θT)}$ (for $T$ above a threshold of order $nσ^2θ/g^2$) links the rate to effective rank. We also derive the exact expectation of the HOSVD Gram matrix. Simulations confirm the contrast between relative and absolute scales and the bias floor without bulk rotation invariance, while studies on 49 daily industry portfolios show how non-stationarity and extreme-day concentration keep Gaussian and elliptical baselines competitive at moderate $T$.",
+        "url": "http://arxiv.org/abs/2612.01061v1",
+        "published_date": "2026-12-01T06:09:49+00:00",
+        "updated_date": "2026-12-01T06:09:49+00:00",
+        "categories": [
+            "math.ST",
+            "q-fin.PM",
+            "q-fin.RM",
+            "q-fin.ST"
+        ],
+        "authors": [
+            "Xiaoyu Li",
+            "Zhizhou Sha",
+            "Shuozhe Li"
+        ],
+        "relevance_score": 8,
+        "core_methodology": "The paper focuses on uniform estimation of the fourth moment of portfolio returns using sign symmetry in an orthogonal basis. It introduces estimators that reduce the complexity of tensor control to matrix control, leveraging median-of-means techniques and factor models with sign-symmetric factors.",
+        "data_sources": "The methodology is tested on simulations and 49 daily industry portfolios, indicating the use of standard financial market data.",
+        "alpha_potential": "The approach could enhance portfolio optimization by better capturing higher-order moments (kurtosis), which are critical for risk management and tail-risk hedging strategies. The factor model adaptation suggests potential for improved factor investing strategies.",
+        "tags": [
+            "portfolio optimization",
+            "higher-order moments",
+            "factor models",
+            "risk management"
+        ],
+        "title_cn": "基于符号对称基的资产组合四阶矩均匀估计",
+        "summary_cn": "本研究通过符号对称基方法，实现了资产组合四阶矩的高效均匀估计，显著降低了计算复杂度。该方法在因子模型中的应用可提升高阶矩风险评估，对于组合优化和尾部风险对冲策略具有实际价值。实证分析表明，在非稳态市场条件下，该方法仍保持竞争优势。"
+    },
+    {
+        "title": "Tabular Selective Attention",
+        "summary": "Tabular foundation models (TFMs) predict each test row by attending over a context of labelled training rows, so a prediction is only as good as the set of rows attention averages over. While these models perform well in low-data regimes, current state-of-the-art models employ context curation to generalize over larger datasets. Existing curation methods either sharpen attention with a temperature or shrink the context with nearest-neighbour retrieval. We prove that temperature scaling faces an inherent trade-off: a single scalar must balance suppressing the uninformative tail against preserving the attention mass over the entire informative set. Retrieval avoids this trade-off by explicitly selecting which samples enter the context in the first place. Yet in doing so, it uses row similarity as a proxy for the attention that the model would assign to each row. We address the limitations of both curation types with a new model-agnostic mechanism: Tabular Selective Attention (TSA). TSA learns a non-negative score for each test/training-row pair that reshapes the attention distribution into one that favours all informative samples rather than just a subset. Across different architectures, such as TabICLv2 and TabDPT, TSA outperforms existing curation methods on the TabArena benchmark. Leveraging these TSA scores to prune uninformative rows from context, we can speed up its inference while largely preserving accuracy. Code can be found at https://github.com/daniallegue/TSA.",
+        "url": "http://arxiv.org/abs/2612.02222v1",
+        "published_date": "2026-12-01T17:02:39+00:00",
+        "updated_date": "2026-12-01T17:02:39+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.AI"
+        ],
+        "authors": [
+            "Rohith Saai Pemmasani Prabakaran",
+            "Daniel De Dios Allegue",
+            "Nour Shaheen",
+            "David Holzmüller",
+            "Madelon Hulsebos"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "Tabular Selective Attention (TSA) is a model-agnostic mechanism that learns non-negative scores for each test/training-row pair to reshape the attention distribution, favoring informative samples. It addresses limitations of existing context curation methods like temperature scaling and nearest-neighbour retrieval by providing a more balanced approach to attention allocation.",
+        "data_sources": "The paper uses tabular data, which could include financial datasets such as historical stock prices, financial statements, or other structured financial data.",
+        "alpha_potential": "TSA could enhance quantitative trading strategies by improving the selection of relevant training data for predictive models. This could lead to better signal extraction from financial datasets, potentially uncovering inefficiencies in market data that are missed by traditional methods.",
+        "tags": [
+            "Attention Mechanisms",
+            "Tabular Data",
+            "Context Curation",
+            "Model-Agnostic"
+        ],
+        "title_cn": "表格选择性注意力",
+        "summary_cn": "该论文提出的表格选择性注意力（TSA）机制通过优化注意力分布，选择性地关注信息丰富的样本，可用于改进金融数据的预测模型。这种方法在量化交易中有潜力提高信号提取的准确性，从而增强交易策略的表现。"
+    },
+    {
+        "title": "On the Robust Generation of Synthetic Financial Statements",
+        "summary": "Synthetic financial statements help address limited public data and the rarity of complex capital structures, allowing practitioners to expand training datasets and simulate scenarios. This paper compares modern synthetic generation methods and introduces a shared pre-processing pipeline for financial statements that handles zero-inflated fields and normalization, ensuring a fair comparison. We pay special attention to Bayesian Networks, which encode domain knowledge, enforce accounting rules, and support evidence-conditioned sampling and ``what if?'' simulation. Results show that while deep generative models achieve strong distributional fidelity, Bayesian Networks offer clear advantages in modeling transitions between reporting periods and in scenario simulation.",
+        "url": "http://arxiv.org/abs/2612.02096v1",
+        "published_date": "2026-12-01T15:52:28+00:00",
+        "updated_date": "2026-12-01T15:52:28+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Alfredo Garrachón Ruiz",
+            "Tomás de la Rosa",
+            "Daniel Borrajo"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "The paper compares modern synthetic generation methods for financial statements, with a focus on Bayesian Networks that encode domain knowledge, enforce accounting rules, and support evidence-conditioned sampling and scenario simulation. It also introduces a shared pre-processing pipeline for handling zero-inflated fields and normalization.",
+        "data_sources": "The paper uses public financial statements as the primary data source, focusing on zero-inflated fields and complex capital structures.",
+        "alpha_potential": "Synthetic financial statements can expand training datasets and simulate scenarios, which is valuable for backtesting trading strategies, especially those relying on fundamental data. Bayesian Networks' ability to model transitions between reporting periods and support 'what if?' simulations can provide insights into potential future financial conditions, useful for risk management and strategy optimization.",
+        "tags": [
+            "Bayesian Networks",
+            "Synthetic Data Generation",
+            "Fundamental Analysis",
+            "Scenario Simulation"
+        ],
+        "title_cn": "论稳健生成合成财务报表",
+        "summary_cn": "本论文比较了现代合成财务报表生成方法，特别关注贝叶斯网络在编码领域知识、执行会计准则和支持证据条件采样及'假设'情景模拟方面的优势。研究结果对依赖基本面数据的交易策略回测和风险管理具有实际应用价值。"
+    },
+    {
+        "title": "Deep Hilbert--Galerkin Methods for Partially Observed Stochastic Control",
+        "summary": "We develop a deep Hilbert--Galerkin method (DHGM) for partially observed stochastic control problems (i.e. partially observed Markov decision processes with continuous time and state spaces). These problems frequently arise in fields such as engineering, finance, and statistics, and represent situations where latent (signal) variables of interest to the controller can only be inferred from noisy observations. In general, the conditional distribution of the signal does not admit any finite-dimensional structure, leading to an inherently infinite-dimensional optimization problem on the space of distributions (alongside time and the observed quantities).\n  We solve this problem by learning the solution of an infinite-dimensional Hamilton--Jacobi--Bellman (HJB) equation and its corresponding optimal control with DHGM. We compare eight feature maps for the space of probability distributions. Using a particle filter, we implement these learned solutions and measure control performance via Monte Carlo on several difficult benchmark problems.\n  We demonstrate that solving the infinite-dimensional HJB equation using DHGM consistently and substantially outperforms two common reinforcement learning (RL) methods (proximal policy optimization (PPO) and soft actor-critic (SAC)), and a recent particle control method, in accuracy, efficiency and generalization across initial conditions. These results demonstrate the advantages of utilizing a PDE structure even in unconventional contexts such as infinite-dimensional Hilbert spaces or when alternatives such as RL are present.",
+        "url": "http://arxiv.org/abs/2612.02035v1",
+        "published_date": "2026-12-01T15:31:51+00:00",
+        "updated_date": "2026-12-01T15:31:51+00:00",
+        "categories": [
+            "math.OC",
+            "cs.LG",
+            "math.PR",
+            "stat.ML"
+        ],
+        "authors": [
+            "Jackson Hebner",
+            "Samuel N. Cohen",
+            "Filippo de Feo",
+            "Justin Sirignano"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "Deep Hilbert--Galerkin method (DHGM) for solving infinite-dimensional Hamilton--Jacobi--Bellman (HJB) equations in partially observed stochastic control problems. The method leverages feature maps for the space of probability distributions and uses a particle filter for implementation.",
+        "data_sources": "The paper does not specify particular financial datasets but mentions benchmark problems that likely include synthetic or standard financial time series data for testing.",
+        "alpha_potential": "The method's ability to handle partially observed states and infinite-dimensional optimization suggests potential for developing robust trading strategies in environments with latent variables or noisy observations, such as high-frequency trading or portfolio optimization under uncertainty.",
+        "tags": [
+            "Stochastic Control",
+            "Reinforcement Learning",
+            "Particle Filter",
+            "HJB Equations"
+        ],
+        "title_cn": "深度Hilbert--Galerkin方法在部分观测随机控制中的应用",
+        "summary_cn": "本文提出的深度Hilbert--Galerkin方法（DHGM）通过求解无限维Hamilton--Jacobi--Bellman（HJB）方程，有效处理了部分观测随机控制问题。该方法在金融领域的潜在应用包括在高噪声环境下开发稳健的交易策略和投资组合优化。与常见的强化学习方法相比，DHGM在准确性和泛化能力上表现更优，为量化交易提供了新的理论工具。"
+    },
+    {
+        "title": "L-TSF: A Time Series Forecasting Model Designed via Logical Reasoning",
+        "summary": "Deep learning has substantially advanced time series forecasting (TSF), yet the properties that support generalization beyond the observed training windows remain insufficiently characterized. We revisit TSF from a logic-inspired perspective and introduce a TSF Logic System that organizes forecasting hypotheses, data domains, empirical validity, and preferences over model adaptation. This formulation motivates three design properties: Syntactic Expressiveness, Empirical Validity, and Atomic Irreducibility. They respectively require a hypothesis space capable of representing accurate forecasters, a learned model that satisfies a prescribed empirical-risk criterion, and an adaptation support that avoids unnecessary trainable degrees of freedom. Based on this perspective, we propose Logic-inspired Time Series Forecasting (L-TSF), an LLM-based forecasting framework with a three-phase training procedure. L-TSF first performs full-parameter fine-tuning, then estimates the sensitivity of individual backbone parameters using Zero-out Loss Difference (ZLD), and finally retrains only the selected backbone parameters together with the input and output modules while freezing the remaining parameters. To make parameter selection scalable, we approximate the exact ablation-induced loss difference through a Taylor expansion and stabilize the resulting online estimates using an exponential moving average. Extensive experiments fully validate the effectiveness of our proposed method.",
+        "url": "http://arxiv.org/abs/2612.01977v1",
+        "published_date": "2026-12-01T15:00:07+00:00",
+        "updated_date": "2026-12-01T15:00:07+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Jianqi Zhang",
+            "Xingyu Zhang",
+            "Zeen Song",
+            "Fanjiang Xu",
+            "Wenwen Qiang"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "Logic-inspired Time Series Forecasting (L-TSF) with a three-phase training procedure: full-parameter fine-tuning, Zero-out Loss Difference (ZLD) for parameter sensitivity estimation, and retraining selected parameters while freezing others. Uses Taylor expansion for scalable parameter selection.",
+        "data_sources": "Time series data (specific domain not specified in the abstract, but generic enough to apply to financial time series like price movements or volatility).",
+        "alpha_potential": "Potential to generate alpha through improved time series forecasting accuracy, which can be applied to momentum strategies, volatility forecasting, or other quantitative models requiring precise predictions of financial time series.",
+        "tags": [
+            "Time Series Forecasting",
+            "LLM-based Models",
+            "Parameter Optimization",
+            "Empirical Risk"
+        ],
+        "title_cn": "L-TSF: 基于逻辑推理设计的时间序列预测模型",
+        "summary_cn": "该论文提出了一种基于逻辑推理的时间序列预测模型L-TSF，采用三阶段训练流程，通过参数敏感性和选择性重训练提升预测精度。在量化交易中，可应用于价格动量、波动率预测等策略，具有较好的实用潜力。"
+    },
+    {
+        "title": "Augmenting LSTM performance on financial time series forecasting via architecture search",
+        "summary": "Modern machine learning models for financial time series forecasting, e.g. DeepLOB, leverage ad hoc architectures, characterized by strong inductive biases, to achieve state-of-the-art performance. We show that the architectural tailoring can be avoided, with minimal performance losses, by deploying appropriate NAS (Neural Architecture Search) techniques on LSTM (Long Short-Term Memory) models. The result of this novel paradigm is a machine learning framework capable of working on diverse kinds of financial time series data (e.g. top-of-the-book data, full LOB, etc.) without any adjustments. Furthermore, our benchmarking efforts employ the lens of classification-with-rejection, that to the best of the authors' knowledge has not been used before in this context, despite its relevance for it.",
+        "url": "http://arxiv.org/abs/2612.01811v1",
+        "published_date": "2026-12-01T13:43:11+00:00",
+        "updated_date": "2026-12-01T13:43:11+00:00",
+        "categories": [
+            "cs.LG",
+            "q-fin.TR"
+        ],
+        "authors": [
+            "Gianluca Peri",
+            "Francesco D'Angelo",
+            "Andrea Nocentini",
+            "Pier Paolo Panti",
+            "Duccio Fanelli"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "The paper proposes the use of Neural Architecture Search (NAS) techniques to optimize LSTM models for financial time series forecasting, eliminating the need for manual architecture tailoring while maintaining performance. It also introduces classification-with-rejection as a novel benchmarking approach in this context.",
+        "data_sources": "The methodology is applicable to diverse financial time series data, including top-of-the-book data and full limit order book (LOB) data.",
+        "alpha_potential": "The NAS-optimized LSTM models can potentially capture complex patterns in financial time series data more effectively than handcrafted architectures, leading to improved forecasting accuracy. The classification-with-rejection approach may help in filtering out low-confidence predictions, enhancing trading strategy reliability.",
+        "tags": [
+            "Neural Architecture Search",
+            "LSTM",
+            "Financial Time Series",
+            "Classification-with-Rejection"
+        ],
+        "title_cn": "通过架构搜索增强LSTM在金融时间序列预测中的表现",
+        "summary_cn": "该论文提出使用神经架构搜索（NAS）技术优化LSTM模型，用于金融时间序列预测，无需手动调整架构即可保持性能。该方法适用于多种金融数据（如订单簿数据），并通过引入分类-拒绝机制提升预测可靠性。这一框架有望为量化交易提供更高效的预测工具。"
+    },
+    {
+        "title": "The construction premium",
+        "summary": "Factors that sort on the same characteristic earn different alphas, depending on how they are constructed. Across 23,040 specifications of each of 170 characteristics, a Bayesian hierarchical model separates the alpha of a characteristic from the construction premium of each choice. Out of sample, the factors with the largest construction premium earn a CAPM alpha 3.5% per year higher than those with the smallest, with a Sharpe ratio of 1.56. The factors earn this construction premium in microcaps and through frequent trades. Trading costs absorb the premium from microcaps, and the premium from frequent trades when the characteristic changes fast.",
+        "url": "http://arxiv.org/abs/2612.01559v1",
+        "published_date": "2026-12-01T11:18:18+00:00",
+        "updated_date": "2026-12-01T11:18:18+00:00",
+        "categories": [
+            "q-fin.PM"
+        ],
+        "authors": [
+            "Christoph Scheuch",
+            "Stefan Voigt"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "The paper employs a Bayesian hierarchical model to analyze the alpha of characteristics and the construction premium of factor construction choices across 23,040 specifications for each of 170 characteristics. It identifies how different factor construction methods impact alpha and Sharpe ratios out of sample.",
+        "data_sources": "The study likely uses historical stock market data, including microcaps, to test the performance of various factor constructions.",
+        "alpha_potential": "The paper demonstrates that the construction premium can yield a CAPM alpha of 3.5% per year with a Sharpe ratio of 1.56. The premium is most significant in microcaps and through frequent trades, though trading costs may absorb gains from microcaps and fast-changing characteristics.",
+        "tags": [
+            "factor investing",
+            "Bayesian hierarchical model",
+            "construction premium",
+            "microcaps"
+        ],
+        "title_cn": "构造溢价",
+        "summary_cn": "通过贝叶斯分层模型分析170个特征的23,040种构造规格，研究发现因子的构造方式对alpha有显著影响。具有高构造溢价的因子可获得年化3.5%的CAPM alpha和1.56的夏普比率，主要来自小盘股和高频交易，但交易成本可能抵消这部分收益。该研究为因子投资中的构造选择提供了实践指导。"
+    },
+    {
+        "title": "The critical transaction cost in market impact games: a proof for convex decay kernels, and counterexamples",
+        "summary": "We study critical quadratic transaction costs in discrete-time market impact games with transient price impact. Equilibrium strategies are linear combinations of two basis vectors, one for the common part of the traders' inventories and one for their differences, and for small costs these vectors can contain trades of opposite signs. For nonnegative, convex, nonincreasing, nonconstant decay kernels we prove that both vectors are nonnegative on arbitrary trading grids at and above universal cost levels, which settles conjectures of Schied and Zhang and of Luo and Schied for such kernels. If the kernel is continuous at the origin, the levels are sharp: below them, negative components appear on grids with a sufficiently short first or last step. The result for the common-inventory vector allows several traders and a common risk aversion with a convex variance function. For the other vector a backward recursion needs only monotone decay and a nondecreasing variance function, and it gives the exact level of a fixed grid when the last step is binding. Rational counterexamples show that positive definiteness alone does not ensure nonnegativity, and that monotonicity alone does not suffice for the common-inventory vector. We characterise when nonnegative basis vectors produce one-directional individual trades and exhibit buy-backs above the universal level. The proof applies the second-difference operator of the grid and a nonnegative null-vector argument. Exact-arithmetic checks and a documented Lean formalisation support specified parts of the analysis; analytic inputs and the limits of the verification are stated separately.",
+        "url": "http://arxiv.org/abs/2612.01403v1",
+        "published_date": "2026-12-01T09:42:03+00:00",
+        "updated_date": "2026-12-01T09:42:03+00:00",
+        "categories": [
+            "q-fin.TR",
+            "q-fin.MF"
+        ],
+        "authors": [
+            "Akash Deep",
+            "Svetlozar T. Rachev"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "The paper investigates equilibrium strategies in discrete-time market impact games with transient price impact, focusing on critical quadratic transaction costs. It uses linear combinations of basis vectors for traders' inventories and their differences, with a focus on convex decay kernels.",
+        "data_sources": "Theoretical framework, no specific market data mentioned but applicable to any market with transient price impact.",
+        "alpha_potential": "Provides insights into optimal execution strategies and market impact mitigation, which can be leveraged in algorithmic trading to reduce transaction costs and improve execution performance.",
+        "tags": [
+            "market impact",
+            "optimal execution",
+            "transaction costs",
+            "equilibrium strategies"
+        ],
+        "title_cn": "市场影响博弈中的关键交易成本：凸衰减核的证明及反例",
+        "summary_cn": "该论文研究了离散时间市场影响博弈中的关键二次交易成本，特别是在瞬态价格影响下的平衡策略。通过分析凸衰减核，论文证明了在通用成本水平上交易向量非负性，为算法交易中的最优执行策略提供了理论支持，有助于降低交易成本和提高执行效率。"
+    },
+    {
+        "title": "Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test",
+        "summary": "Spot bitcoin and ether ETFs trade options during US market hours, while the coins they hold trade all weekend. Does Friday's options flow in these ETFs predict the weekend crypto move? We test this with the printed flow that retail traders see: notable prints recorded by a commercial flow provider on IBIT, ETHA, FBTC, GBTC, ARKB and BITO, labelled bullish or bearish by the usual aggressor and type rules. A pre-specified grid of 12 Friday signals against seven weekend targets, on 60 weekends from July 2025 to September 2026, finds nothing: the lowest p-value among 84 cells is 0.011 against a Bonferroni bar of 0.0006, the flow's direction call is right 50% of the time at 48 hours, and the lowest raw p-values belong to two naive baselines. Sixty weekends can only detect a rank correlation above about 0.43, so this rules out a large effect, not a moderate one. A second grid, written after the first was read, pools flow over 1 to 20 days and looks up to two weeks ahead. The sign is contrarian almost everywhere, but most of the apparent strength is a regime: the 20-day call share trends strongly over the sample, and its predictive correlation shrinks from -0.26 to about -0.11 once both series are detrended. One cell stands out: 20-day basket bull share against the two-week ETH return (Spearman -0.42, -0.41 detrended, present in both halves). It does not clear the grid's bar (Bonferroni-adjusted p about 0.3), though robust to overlapping two-week returns (Hansen-Hodrick t = -3.3; -0.46 and -0.37 on two non-overlapping halves). Found in-sample, on one asset, with no known mechanism, it is hypothesis generation. We froze it as a rule with fixed acceptance criteria, judged once after 25 resolved non-overlapping Friday calls from 9 October 2026. That takes about two years. By simulation the criteria pass a null signal in under 2% of paths and a signal half the in-sample size in about a third.",
+        "url": "http://arxiv.org/abs/2612.02319v1",
+        "published_date": "2026-12-01T17:52:04+00:00",
+        "updated_date": "2026-12-01T17:52:04+00:00",
+        "categories": [
+            "q-fin.TR",
+            "q-fin.ST"
+        ],
+        "authors": [
+            "Henry Zhang"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper employs a pre-specified grid of options flow signals to test their predictive power on weekend crypto movements. It includes a frozen forward test to validate findings.",
+        "data_sources": "Notable options prints recorded by a commercial flow provider on spot bitcoin and ether ETFs (IBIT, ETHA, FBTC, GBTC, ARKB, BITO), labeled as bullish or bearish based on aggressor and type rules.",
+        "alpha_potential": "Limited alpha potential found; the study identifies a contrarian signal in 20-day basket bull share against two-week ETH return, but it does not clear statistical significance thresholds after adjustments. Mostly hypothesis-generating with no clear mechanism.",
+        "tags": [
+            "options flow",
+            "crypto ETFs",
+            "contrarian signal",
+            "predictive testing"
+        ],
+        "title_cn": "现货加密ETF中的期权流无法预测周末行情：预先指定的零假设、逆向领先指标与冻结前向测试",
+        "summary_cn": "该研究测试了美国交易时段内比特币和以太坊ETF的期权流是否能够预测周末加密货币的价格变动。通过对60个周末的数据进行分析，发现期权流的预测能力有限，仅在一个逆向信号（20天篮子看涨份额与两周ETH回报）中显示出一定的相关性，但未达到统计显著性。研究结果更多是假设生成，实际交易应用价值较低。"
+    },
+    {
+        "title": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
+        "summary": "The most popular technical-analysis scripts on retail charting platforms are not textbook indicators but drawn constructs: Fibonacci retracements, regression channels, moving-average ribbons, recency-weighted support levels and pivot-anchored channels. Testing each script would test its author. We instead extract the small number of falsifiable premises the scripts share and test each one, at its conventional parameters, with one frozen rule and no parameter search. We add eight textbook oscillator claims, the volatility-squeeze premise, five pivot-anchored channel claims at a published script's defaults, a 232-cell grid of single-condition daily rules, and a hidden-Markov-model (HMM) regime trading system. Every test was pre-registered, run through one open-source engine with a fixed battery of nine gates, judged on a session-weighted portfolio mean, and compared with simply being long. Nothing is supported. One premise, a rising regression channel bought at its lower band, passed all nine discovery gates and then lost 22 bps per session in validation. In validation every drawn-construct premise did worse than being long, the 0.618 Fibonacci decile was beaten by both of its neighbours in both windows, the squeeze preceded moves half the size of an ordinary session, and channel breakouts reverted on both sides at once. All four discovery passers in the rule grid were one feature in both directions, an artifact of a window in which being invested paid. We report every rule, and we explain why several holdouts were deliberately left unread.",
+        "url": "http://arxiv.org/abs/2612.02302v1",
+        "published_date": "2026-12-01T17:45:44+00:00",
+        "updated_date": "2026-12-01T17:45:44+00:00",
+        "categories": [
+            "q-fin.TR",
+            "q-fin.ST"
+        ],
+        "authors": [
+            "Henry Zhang"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The study systematically tests various technical-analysis scripts and their underlying premises using a pre-registered methodology with frozen rules and no parameter search. It includes testing conventional parameters, textbook oscillator claims, volatility-squeeze premises, and a hidden-Markov-model (HMM) regime trading system.",
+        "data_sources": "The paper uses historical market data, likely from retail charting platforms, to test the performance of various technical-analysis scripts against a simple long strategy.",
+        "alpha_potential": "The study finds that none of the tested technical-analysis premises or scripts provided significant alpha, and most performed worse than a simple long strategy. However, the rigorous testing approach provides valuable insights into the inefficacy of popular technical-analysis methods, which can help traders avoid unproductive strategies.",
+        "tags": [
+            "Technical Analysis",
+            "Pre-Registration",
+            "HMM",
+            "Backtesting"
+        ],
+        "title_cn": "在预注册条件下测试流行技术分析脚本的前提",
+        "summary_cn": "本研究通过预注册方法系统测试了多种流行技术分析脚本及其前提，发现这些方法大多未能提供显著阿尔法，且表现逊于简单的多头策略。对于量化交易者来说，该研究揭示了传统技术分析方法的局限性，有助于避免无效策略。"
+    },
+    {
+        "title": "BlockDTW: Efficient, Parallel and Differentiable Time-Series Alignment for Neural Learning Systems",
+        "summary": "Dynamic Time Warping (DTW) is a cornerstone technique for measuring similarity between time-series under temporal distortions, but its quadratic time and space complexity limits scalability, real-time deployment, and its use as a loss function in neural networks. Existing approximations often trade off accuracy, differentiability, or computational efficiency. We introduce BlockDTW, a block-wise, differentiable temporal-alignment loss that partitions time-series into non-overlapping segments, computes local alignments independently, and aggregates them into a global objective compatible with gradient-based optimization. By constraining the admissible warping paths to block junctions (\\emph{islands}), BlockDTW reduces complexity from $\\mathcal{O}(N^2)$ to $\\mathcal{O}(bN)$, and its parallel implementation processes blocks concurrently. We evaluate BlockDTW on three tasks: (i) similarity measurement and alignment of synthetic frequency-varying sinusoids, (ii) time-series prediction with feedforward networks on the Trace dataset and $73$ UCR Archive datasets, and (iii) training a deep model (hvEEGNet) for high-fidelity reconstruction of multichannel EEG signals. Results show that BlockDTW closely approximates SoftDTW, achieves prediction and reconstruction performance comparable to established differentiable alignment losses, and substantially reduces computational cost, with hardware-dependent speedups up to $120\\times$ in parallel-runtime benchmarks. BlockDTW is thus an efficient and scalable differentiable objective for neural models on temporally distorted sequences, with particular potential for real-time and biomedical applications.",
+        "url": "http://arxiv.org/abs/2612.02276v1",
+        "published_date": "2026-12-01T17:33:46+00:00",
+        "updated_date": "2026-12-01T17:33:46+00:00",
+        "categories": [
+            "cs.LG",
+            "eess.SP"
+        ],
+        "authors": [
+            "Alberto Zancanaro",
+            "Leonardo Badia",
+            "Giulia Cisotto"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "BlockDTW introduces a block-wise, differentiable temporal-alignment loss that partitions time-series into non-overlapping segments, computes local alignments independently, and aggregates them into a global objective compatible with gradient-based optimization. This reduces the complexity from O(N^2) to O(bN) and allows for parallel processing.",
+        "data_sources": "The paper evaluates BlockDTW on synthetic frequency-varying sinusoids, the Trace dataset, 73 UCR Archive datasets, and multichannel EEG signals. These are not financial datasets but the methodology is applicable to financial time-series.",
+        "alpha_potential": "BlockDTW's efficient and scalable time-series alignment could be valuable for identifying patterns in financial time-series data, such as detecting similar price movements or anomalies in market data. Its differentiable nature makes it suitable for integration into neural networks for trading strategies that rely on time-series similarity.",
+        "tags": [
+            "time-series alignment",
+            "differentiable loss",
+            "deep learning",
+            "parallel processing"
+        ],
+        "title_cn": "BlockDTW：用于神经学习系统的高效、并行且可微分的时间序列对齐方法",
+        "summary_cn": "BlockDTW通过分块技术降低动态时间规整的计算复杂度，使其适用于金融时间序列的模式识别和神经网络训练。该方法的高效性和可微分特性为量化交易中的时间序列分析和策略优化提供了新工具。"
+    },
+    {
+        "title": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems",
+        "summary": "Large-scale pretraining has enabled foundation models to acquire transferable generative capabilities. Complementing content generation, prediction aims to infer unknown outcomes from observed data and constitutes a fundamental capability of intelligent systems. We present Lattice, a family of tabular foundation models designed as the predictive core of general-purpose predictive systems. Through large-scale synthetic pretraining, Lattice acquires transferable predictive capabilities and adapts to new tasks via in-context learning without fine-tuning. We develop classification and regression models with approximately 10M and 38M parameters. Evaluations on TabArena, TALENT, BeyondArena, and TabBench-Bio show that Lattice outperforms strong task-specific tabular methods and is competitive with tabular foundation models of comparable size, with favorable trade-offs between predictive accuracy and inference efficiency. Our native multi-output model, Lattice-MT, shares computation across targets to substantially reduce inference costs while maintaining competitive predictive quality. Pretrained solely on synthetic tabular tasks, Lattice also transfers directly to frozen image and audio embeddings for few-shot classification without modality-specific training. For broader applications, we introduce the Predictive Harness, which maps domain-specific problems to a unified context-query prediction interface and converts predictions into application-specific outputs or decisions. We demonstrate its effectiveness in robotic manipulation, game-based decision making, EEG decoding, SAT solver selection, causal effect estimation, and black-box optimization. These results demonstrate the reusability of pretrained predictive capabilities across target structures, input modalities, and application domains, providing a foundation for general-purpose predictive systems.",
+        "url": "http://arxiv.org/abs/2612.02229v1",
+        "published_date": "2026-12-01T17:08:56+00:00",
+        "updated_date": "2026-12-01T17:08:56+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Si-Yang Liu",
+            "Hao-Run Cai",
+            "Yi-Chen Zhu",
+            "Wei-Xiang Mao",
+            "Guo Yu",
+            "Zhen Xu",
+            "Heng-Zhuang Li",
+            "Guannan Lai",
+            "Di-Fei Song",
+            "Yu-Sheng Li",
+            "Zi-Rong Li",
+            "Hong-Lin Ren",
+            "Jin-Hao Sheng",
+            "Shao-De Dong",
+            "Zhanli Li",
+            "An-Yang Ji",
+            "De-Chuan Zhan",
+            "Lan-Zhe Guo",
+            "Jun-Peng Jiang",
+            "Han-Jia Ye"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces Lattice, a family of tabular foundation models that acquire transferable predictive capabilities through large-scale synthetic pretraining. These models adapt to new tasks via in-context learning without fine-tuning, focusing on classification and regression tasks. The methodology includes native multi-output models for shared computation across targets.",
+        "data_sources": "The models are pretrained on synthetic tabular tasks and evaluated on various benchmarks including TabArena, TALENT, BeyondArena, and TabBench-Bio. They also transfer to frozen image and audio embeddings without modality-specific training.",
+        "alpha_potential": "Lattice's transferable predictive capabilities could be leveraged for financial forecasting, risk assessment, and portfolio optimization. The ability to adapt to new tasks without fine-tuning makes it suitable for dynamic market conditions. However, the direct application to financial data was not demonstrated in the abstract.",
+        "tags": [
+            "tabular foundation models",
+            "in-context learning",
+            "predictive systems",
+            "multi-output models"
+        ],
+        "title_cn": "Lattice：从表格基础模型到通用预测系统",
+        "summary_cn": "本文提出Lattice，一种表格基础模型，通过大规模合成预训练获取可转移的预测能力，适用于分类和回归任务。其无需微调的上下文学习方法适合动态市场环境，具备在金融预测、风险评估和投资组合优化中的应用潜力。"
+    },
+    {
+        "title": "AD-EnKF with Adaptive Inflation for Data-Driven State Estimation",
+        "summary": "Machine Learning (ML) strategies have recently been integrated with Data Assimilation (DA) methods to jointly estimate the states and dynamics of a parametric State-Space Model (SSM) from a sequence of observations. In this context, Chen, Sanz-Alonso and Willet [SIAM Journal on Mathematics of Data Science, 9 (2022) pp. 801-833] propose the AD-EnKF framework based on the Ensemble Kalman Filter (EnKF) algorithm in DA with better empirical performance than the Expectation-Maximization (EM) algorithm. However, the EnKF algorithm relies on an inflation hyper-parameter which is sensitive and computationally expensive to tune in practice. We extend the AD-EnKF objective function to jointly estimate the parameters of the dynamical system and the inflation. We first investigate the asymptotic behavior of the objective function as the ensemble size of EnKF tends to infinity using a mean-field approach in Linear-Gaussian systems, and then analyze its global optimal solutions to show the possibility of estimating the states accurately in a simplified setting. Under small ensemble size, we numerically show that our approach can achieve comparable or better state estimation accuracy than the AD-EnKF with hand-tuned inflation in both high-dimensional Linear-Gaussian and non-linear Lorenz 96 systems, while significantly reducing the computational time. Finally, we conduct additional numerical experiments to complement the theoretical results in asymptotic regimes. These results indicate the potential of including the inflation estimation in the data-driven AD-EnKF framework to improve state estimation for larger-scale systems in DA.",
+        "url": "http://arxiv.org/abs/2612.01935v1",
+        "published_date": "2026-12-01T14:41:59+00:00",
+        "updated_date": "2026-12-01T14:41:59+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "Jordan Ramassamy",
+            "Sixin Zhang",
+            "Selime Gürol",
+            "Serge Gratton"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper proposes an extension of the AD-EnKF framework, which combines Machine Learning with Data Assimilation methods to estimate states and parameters of a State-Space Model (SSM). The key innovation is the joint estimation of system parameters and the inflation hyper-parameter in the Ensemble Kalman Filter (EnKF), reducing computational costs and improving accuracy.",
+        "data_sources": "The paper uses simulated data from high-dimensional Linear-Gaussian systems and non-linear Lorenz 96 systems, which are common in dynamical systems modeling but not directly financial.",
+        "alpha_potential": "The methodology could potentially be adapted for financial state estimation problems, such as latent factor models or regime-switching models in quantitative finance. However, the direct application to market data is not demonstrated.",
+        "tags": [
+            "Ensemble Kalman Filter",
+            "Data Assimilation",
+            "State-Space Models",
+            "Machine Learning"
+        ],
+        "title_cn": "基于自适应膨胀的AD-EnKF在数据驱动状态估计中的应用",
+        "summary_cn": "本研究扩展了AD-EnKF框架，通过联合估计系统参数和膨胀超参数，提高了状态估计的准确性和计算效率。虽然论文未直接涉及金融市场数据，但其方法可潜在地应用于量化金融中的状态估计问题，如潜在因子模型或 regime-switching 模型。"
+    },
+    {
+        "title": "Flow matching-based segmentation of non-Gaussian time series",
+        "summary": "Time series segmentation for identifying persistent dynamical regimes is a fundamental problem in complex dynamical systems and nonequilibrium statistical physics. However, existing approaches typically rely on strong structural or distributional assumptions, including prescribed dynamical models, parametric forms of state distributions, and manually prescribed low-dimensional summary statistics for segment separation. These requirements limit their applicability in real-world scenarios involving high-dimensional and non-Gaussian data. To address these challenges, we develop a flow matching-based framework for modeling and segmenting non-stationary and non-Gaussian time series. The proposed model consists of two components. The first is a collection of regime-specific continuous flow models, which provide accurate and scalable representations of state distributions across different regimes without requiring predefined distribution families or manually prescribed statistical summaries. The second is a neural network-based soft assignment function, which, together with the proposed temporal smoothing and balance regularization terms, enables reliable segmentation for time series with persistent structures. The effectiveness and robustness of the proposed method are demonstrated on three benchmarks, including two synthetic non-stationary datasets and a molecular system.",
+        "url": "http://arxiv.org/abs/2612.01927v1",
+        "published_date": "2026-12-01T14:38:57+00:00",
+        "updated_date": "2026-12-01T14:38:57+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "Yuting Liang",
+            "Xintong Wang",
+            "Ling Guo",
+            "Hao Wu"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces a flow matching-based framework for segmenting non-stationary and non-Gaussian time series. It uses regime-specific continuous flow models and a neural network-based soft assignment function with temporal smoothing and balance regularization for reliable segmentation.",
+        "data_sources": "The paper demonstrates effectiveness on synthetic non-stationary datasets and a molecular system. The methodology is adaptable to high-dimensional financial time series data.",
+        "alpha_potential": "The framework's ability to identify persistent regimes in non-Gaussian and non-stationary data could be useful for regime detection in financial markets, potentially aiding in adaptive trading strategies or risk management.",
+        "tags": [
+            "time series segmentation",
+            "flow matching",
+            "non-Gaussian data",
+            "neural networks"
+        ],
+        "title_cn": "基于流匹配的非高斯时间序列分割",
+        "summary_cn": "本文提出了一种基于流匹配的非高斯和非平稳时间序列分割框架，包含特定状态分布的连续流模型和神经网络软分配函数。该方法可识别金融时间序列中的持续状态结构，有助于开发适应性交易策略和风险管理模型。"
+    },
+    {
+        "title": "Collaborative AI agents uncover compact symbolic patterns in human behaviour",
+        "summary": "Discovering concise and generalizable mathematical laws governing human behaviour remains a fundamental challenge due to its inherent complexity, stochasticity, and contextual dependence. Although growing observational data offer unprecedented opportunities for equation discovery, identifying meaningful mathematical structures and validating their scientific significance remain difficult, particularly when ground-truth equations are unknown. Here we present HUME (Human Understanding through Multi-agent Exploration), a collaborative framework that integrates dynamic multi-agent equation discovery with human-machine scientific validation. HUME coordinates specialized agents through adaptive strategies and asynchronous collaboration, enabling diverse exploration guided by physical priors and hierarchical equation structures. A configurable scientific validation protocol further combines numerical accuracy, reconstruction of emergent phenomena, symbolic interpretation, and cross-domain generalization to assess candidate equations beyond predictive fitting. Across six equation discovery benchmarks, HUME outperforms thirteen competing methods while maintaining compact equations and robustness to noise. Applied to real-world behaviour, HUME discovers an interpretable car-following equation that reproduces collective traffic waves and transfers to pedestrian dynamics. It further identifies a mathematical structure underlying bursty chess decision-making that generalizes to human communication and autonomous AI agent activity, revealing distinctive temporal patterns in machine-generated behaviour. These findings establish HUME as a promising framework for discovering and evaluating transferable mathematical regularities across complex behavioural systems.",
+        "url": "http://arxiv.org/abs/2612.01742v1",
+        "published_date": "2026-12-01T13:03:43+00:00",
+        "updated_date": "2026-12-01T13:03:43+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Qifei Li",
+            "Jiaxu Cui",
+            "Nachuan Xing",
+            "Yang Yu",
+            "Qipeng Wang",
+            "Weiting Liu",
+            "Qiuyang Huang",
+            "Xuemin Zhang",
+            "Bo Yang"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Collaborative AI framework (HUME) using multi-agent equation discovery with adaptive strategies and scientific validation protocols to uncover compact mathematical patterns in behavior.",
+        "data_sources": "Behavioral data (e.g., car-following, chess decision-making, human communication), potentially extendable to market data.",
+        "alpha_potential": "Potential to identify interpretable behavioral patterns that could be adapted to market behavior (e.g., herding, reaction latency, high-frequency trading). Methodology may uncover novel factors or microstructure signals.",
+        "tags": [
+            "multi-agent systems",
+            "equation discovery",
+            "behavioral modeling"
+        ],
+        "title_cn": "协作式AI代理揭示人类行为中的紧凑符号模式",
+        "summary_cn": "HUME框架通过多智能体协作发现可迁移的数学行为规律，其验证协议和应用案例（如交通波传播和突发决策）展示了在量化交易中建模市场参与者行为模式或高频微观结构的潜力，尤其适用于需要可解释因子的场景。"
+    },
+    {
+        "title": "Echo learning enables biologically plausible temporal credit assignment",
+        "summary": "Biologically plausible learning requires temporal credit assignment without backpropagation through time (BPTT). Hamiltonian Echo Learning (HEL) achieves this by running a neural system twice: first, an inference phase then an input-reversed echo phase, and recovers exact BPTT gradients. We identify spatio-temporal sum-separability of the Hamiltonian as the structural condition making HEL's learning rule both spatially and temporally local. We showed its efficiency in practice by training end-to-end a Hopfield-inspired oscillatory RNN with dense, nonlinear recurrent connectivity in which HEL yields a contrastive Hebbian rule with constant memory. This rule matches full BPTT and outperforms e-prop and truncated BPTT on time-series classification and regression. We then relax HEL's Hamiltonian-reversibility constraint which forces unbiological connectivity and activation patterns to derive Echo Learning (EL). EL can be applied to arbitrary smooth dynamics and recovers exact gradients whenever the network satisfies two properties, reversibility and self-adjointness. Both conditions can be enforced by a temporally local homeostatic loss, recovering near-BPTT gradient quality.",
+        "url": "http://arxiv.org/abs/2612.01652v1",
+        "published_date": "2026-12-01T12:09:46+00:00",
+        "updated_date": "2026-12-01T12:09:46+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Alice S. Dauphin",
+            "Guillaume Pourcel"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces Hamiltonian Echo Learning (HEL) and Echo Learning (EL), which are biologically plausible methods for temporal credit assignment in neural networks without backpropagation through time (BPTT). HEL involves running a neural system twice (inference phase and echo phase) to recover exact BPTT gradients. EL relaxes some constraints of HEL and can be applied to arbitrary smooth dynamics.",
+        "data_sources": "Time-series data (classification and regression tasks) were used to evaluate the method's performance.",
+        "alpha_potential": "The method's ability to efficiently train recurrent neural networks (RNNs) with nonlinear recurrent connectivity could be leveraged for predicting financial time-series, such as stock prices or market movements. The temporal credit assignment capability may also improve sequence modeling tasks in trading strategies.",
+        "tags": [
+            "Recurrent Neural Networks",
+            "Temporal Credit Assignment",
+            "Time-series Prediction",
+            "Biologically Inspired Learning"
+        ],
+        "title_cn": "回声学习实现生物可信的时间信用分配",
+        "summary_cn": "该论文提出了一种新的学习方法（HEL和EL），能够在神经网络中实现时间信用分配而无需时间反向传播（BPTT）。这种生物可信的算法可能应用于金融时间序列预测，如股价或市场走势。其高效的RNN训练能力可能在交易策略建模中有潜在应用价值，尤其适用于需要时间序列分析的交易场景。"
+    },
+    {
+        "title": "Few Anomaly Labels Are Better Spent on Training Than on Detector Selection",
+        "summary": "When a few anomalies have been confirmed, they are often used to choose among unsupervised detectors. We find that the same few labels are worth far more as training data for a classifier than as evidence for picking a detector. We measure both uses under a pre-registered protocol. ADReal, a benchmark we construct, removes duplicated and mislabeled anomalies, train/test leakage and trivially separable anomalies without consulting any detector. The confirmatory study runs on 328 held-out tabular tasks from sources that never entered development, most of them one-vs-rest conversions. Without labels, no normal-data-only selection criterion beats always deploying one good detector at a 2% anomaly rate. With five labeled anomalies, selecting a detector reaches a base-rate-normalized average precision of only 0.082, below the 0.096 of the detector that a large labeling pool would select. Training on the same five labels reaches 0.121 with logistic regression and 0.265 with the pretrained classifier TabPFN, and a TabPFN version pretrained on synthetic data only keeps most of this lead. Training also beats selection when labels come only from a detector's own alerts, and the pretrained classifier keeps a clear lead at the native anomaly rate, on unseen anomaly classes, on unhardened data, on real semantic anomalies and on tasks that no single feature separates. Teams with a few confirmed anomalies should train a classifier on them; code, task lists and per-task results are released.",
+        "url": "http://arxiv.org/abs/2612.01629v1",
+        "published_date": "2026-12-01T12:00:49+00:00",
+        "updated_date": "2026-12-01T12:00:49+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Alexander Apartsin",
+            "Yehudit Aperstein"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper proposes using few anomaly labels for training classifiers rather than selecting unsupervised detectors, demonstrating superior performance with logistic regression and pretrained classifiers like TabPFN.",
+        "data_sources": "The study uses 328 held-out tabular tasks from various sources, ensuring no train/test leakage or trivially separable anomalies.",
+        "alpha_potential": "The methodology could be adapted for anomaly detection in financial time series or trading signals, potentially identifying rare but significant market events more effectively than traditional unsupervised methods.",
+        "tags": [
+            "Anomaly Detection",
+            "Supervised Learning",
+            "Tabular Data",
+            "Pretrained Classifiers"
+        ],
+        "title_cn": "少量异常标签更适合用于训练而非检测器选择",
+        "summary_cn": "该研究发现，少量已确认的异常标签用于训练分类器（如逻辑回归或预训练分类器TabPFN）比用于选择无监督检测器更具价值。这一方法在金融领域可应用于市场异常检测，通过更有效地利用有限标签数据，提升对罕见但重要的市场事件的识别能力。"
+    },
+    {
+        "title": "Bayesian Graphical Memory for Active Evidence Retrieval in Large Language Models",
+        "summary": "Equipping large language models (LLMs) with external knowledge through retrieval-augmented generation (RAG) has become standard for knowledge-intensive reasoning. Yet prevailing vector- and graph-based retrieval pipelines organize external corpora via semantic similarity or deterministic entity-relation links. Lacking an explicit joint probability distribution over task variables, such systems struggle to exploit statistical dependencies across historical records or to judge which missing observations matter most under partial observability. In this paper, we introduce a retrieval-augmented reasoning framework grounded in updatable Bayesian graphical memory. Our approach abstracts recurring task variables and discrete states from historical records into a Bayesian network that explicitly captures conditional dependencies. Given a query with incomplete evidence, the framework performs Bayesian inference to estimate target posteriors, measures predictive uncertainty via posterior entropy, and prioritizes unobserved candidate evidence by expected information gain. Observed evidence, inferred posteriors, and uncertainty summaries are then fused with the textual input to guide LLM prediction. Evaluations across six LLMs demonstrate consistent improvements over vector- and graph-based baselines in predictive accuracy, retrieval efficiency, and continual memory updating.",
+        "url": "http://arxiv.org/abs/2612.01614v1",
+        "published_date": "2026-12-01T11:50:48+00:00",
+        "updated_date": "2026-12-01T11:50:48+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Haowen Wan",
+            "Wenqing Zhou",
+            "Zhaoyang Li",
+            "Qianqian Yang"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces a retrieval-augmented reasoning framework using updatable Bayesian graphical memory. It involves constructing a Bayesian network from historical records to explicitly capture conditional dependencies, performing Bayesian inference to estimate target posteriors, and prioritizing unobserved candidate evidence by expected information gain. This is then fused with LLM inputs for prediction.",
+        "data_sources": "Historical records and external corpora, though the paper does not specify financial data, the methodology is generalizable to financial time-series or alternative data.",
+        "alpha_potential": "The framework's ability to exploit statistical dependencies and prioritize missing observations under partial observability could be adapted to financial markets for identifying non-linear relationships or hidden patterns in market data, potentially uncovering alpha through improved signal extraction.",
+        "tags": [
+            "Bayesian Networks",
+            "Retrieval-Augmented Generation",
+            "LLMs",
+            "Uncertainty Quantification"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "A Time Series is Worth 24 Features: Reading Time Series Shapes with Sparse Autoencoders",
+        "summary": "Plots let vision-language models answer questions about time series by reading patterns such as trends, cycles, and spikes. The model sees those patterns alongside the colors used to draw them, so a simple change of palette can alter its visual representation even when the underlying signal is identical. In fact, the very features that respond to a change in the signal often respond to recoloring as well. We use palette augmentations to train a sparse autoencoder to separate these two sources of variation into content and style banks. Zero-out interventions show that the content bank carries most of the information the reconstructed model uses to answer questions about the time series, with little contribution from the style bank.",
+        "url": "http://arxiv.org/abs/2612.01593v1",
+        "published_date": "2026-12-01T11:39:03+00:00",
+        "updated_date": "2026-12-01T11:39:03+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Ilya Kuleshov",
+            "Artyom Sabitov",
+            "Alexey Zaytsev"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper uses sparse autoencoders to separate time series features into content and style components, focusing on the visual representation of time series data. This methodology aims to disentangle the underlying signal from visual artifacts such as color palettes.",
+        "data_sources": "The abstract does not specify particular financial data sources, but the methodology is applicable to any time series data, including stock prices, market indices, or other financial metrics.",
+        "alpha_potential": "The separation of content (signal) from style (visual artifacts) could help in developing more robust time series models that are less sensitive to irrelevant visual variations. This could enhance signal extraction and improve model performance in trading strategies that rely on time series pattern recognition.",
+        "tags": [
+            "sparse autoencoders",
+            "time series analysis",
+            "feature extraction"
+        ],
+        "title_cn": "时间序列值得24个特征：用稀疏自编码器解读时间序列形态",
+        "summary_cn": "该研究利用稀疏自编码器将时间序列的特征分解为内容和风格两部分，旨在消除视觉伪影（如颜色）对模型的影响。该方法可提升时间序列模型的鲁棒性，对金融时序数据的模式识别和信号提取有一定帮助，但需进一步适配金融数据特性。"
+    },
+    {
+        "title": "Engression: Modeling Principles, Recent Advances, and Applications to Time Series Forecasting",
+        "summary": "Engression is a distributional regression approach that represents a conditional distribution through a neural generator and estimates it using a strictly proper loss. A fitted model produces samples from which point predictions, quantiles, and prediction intervals can be obtained. This chapter provides a practical introduction to engression, with emphasis on model construction and applications to univariate, multivariate, and spatiotemporal time series. We explain the roles of latent noise, nonlinear transformations, and the energy loss; describe training and prediction workflows; and discuss how temporal and spatial architectures extend the original formulation. Two case studies, spanning epidemiology and air quality forecasting, illustrate these applications to time series forecasting. For weekly dengue and malaria incidence in Venezuela, engression variants achieved lower continuous ranked probability scores (CRPS) in 16 of 27 paired comparisons with models fitted using Gaussian likelihoods. For daily PM10 concentrations at 17 monitoring stations in Mumbai, the graph convolutional and spatially weighted variants achieved lower CRPS than the multivariate recurrent engression baseline in the 90-day test window.",
+        "url": "http://arxiv.org/abs/2612.01577v1",
+        "published_date": "2026-12-01T11:28:39+00:00",
+        "updated_date": "2026-12-01T11:28:39+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "Tanujit Chakraborty",
+            "Nilasha Majumdar",
+            "Muhsina VS",
+            "Grace Younes"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Engression is a distributional regression approach using neural generators and strictly proper loss functions to model conditional distributions. It can produce point predictions, quantiles, and prediction intervals, making it suitable for probabilistic time series forecasting.",
+        "data_sources": "The paper demonstrates applications in epidemiology (weekly dengue and malaria incidence in Venezuela) and environmental monitoring (daily PM10 concentrations in Mumbai), but the methodology can be adapted to financial time series data.",
+        "alpha_potential": "The method's ability to model complex conditional distributions and provide probabilistic forecasts could be valuable for volatility modeling, risk management, and generating trading signals from uncertain market conditions. The demonstrated performance improvement (lower CRPS) suggests potential for more accurate financial predictions.",
+        "tags": [
+            "probabilistic forecasting",
+            "neural generators",
+            "time series",
+            "distributional regression"
+        ],
+        "title_cn": "Engression：建模原理、最新进展及在时间序列预测中的应用",
+        "summary_cn": "Engression是一种通过神经网络生成器和严格适当损失函数来建模条件分布的回归方法，可生成点预测、分位数和预测区间。在金融领域，该方法可用于波动率建模、风险管理和不确定市场条件下的交易信号生成，其概率预测能力对量化交易策略优化具有潜在价值。"
+    },
+    {
+        "title": "Prompt-Induced Residual Trajectories: A Schema-Free Framework for Latent Dimension Discovery with Large Language Models",
+        "summary": "Quantitative social science, finance, and computational linguistics increasingly rely on Large Language Models (LLMs) to extract latent structural variables from large corpora of unstructured text. Most current pipelines treat the LLM as an automated coder, prompting the model to project texts onto discrete, researcher-authored taxonomies. While useful when categories are known ex ante, this practice represents a substantial underuse of modern Transformer architectures when the empirical goal is discovering latent structure. Forcing an instruction-tuned model to emit discrete labels compresses high-dimensional geometric information at the unembedding bottleneck, imposes exogenous categories, and can conflate underlying structural variation with instruction-following compliance and surface register artifacts. Conversely, static contrastive embeddings yield representations largely shaped by surface nouns, domain vocabulary, and native language. We propose an alternative measurement framework: Prompt-Induced Residual Trajectory (PIRT) measurement. Rather than asking an LLM to classify texts, we give every document the exact same constrained qualification prompt and set aside the generated output tokens as the primary measurement object. Treating the LLM as a standardized computational transducer, we define each document's latent coordinates by the internal geometric trajectory traced in the model's residual stream while generating its response. We establish formal information-theoretic identification conditions, prove asymptotic equivalence for downstream two-way cluster-robust dyadic regressions alongside unsupervised diffusion maps, and illustrate the method across N = 5,672 multilingual parliamentary speeches (16,082,956 dyads).",
+        "url": "http://arxiv.org/abs/2612.01493v1",
+        "published_date": "2026-12-01T10:35:18+00:00",
+        "updated_date": "2026-12-01T10:35:18+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Francesco Corielli"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces Prompt-Induced Residual Trajectory (PIRT) measurement, which leverages the internal geometric trajectory in an LLM's residual stream during response generation to uncover latent structural variables from unstructured text. This method avoids discrete classification and instead captures high-dimensional geometric information.",
+        "data_sources": "The method is illustrated using multilingual parliamentary speeches (N=5,672 speeches, 16,082,956 dyads), but the framework is generalizable to other unstructured text corpora, potentially including financial reports, earnings calls, or news articles.",
+        "alpha_potential": "The PIRT framework could be adapted to extract latent signals from financial text data (e.g., earnings calls, news, or social media) that are not captured by traditional NLP methods. This could reveal novel market sentiment or risk factors that are currently overlooked.",
+        "tags": [
+            "LLMs",
+            "latent variable discovery",
+            "unstructured text analysis",
+            "residual stream"
+        ],
+        "title_cn": "提示诱导残差轨迹：一种基于大型语言模型的潜变量发现的无模式框架",
+        "summary_cn": "该论文提出了一种新型测量框架（PIRT），通过分析LLM生成响应时的内部几何轨迹来发现文本中的潜变量。在量化交易中，该方法可应用于分析财务报告或市场新闻，提取传统NLP方法无法捕捉的潜在市场信号或情绪因子，具有策略开发的潜力。"
+    },
+    {
+        "title": "QuadML: A General-Purpose, Open-Source Executable Machine Learning Framework for Tabular Data",
+        "summary": "Applying machine learning (ML) correctly requires many interdependent decisions, and subtle errors such as data leakage can silently inflate reported performance, placing rigorous ML beyond many domain researchers and burdening experienced practitioners. Code-based resources require programming, most graphical tools support few tasks and algorithms, and commercial cloud platforms are costly, opaque, and often incompatible with data-privacy constraints. Here we present QuadML, an open-source, no-code desktop application for classification, regression, survival (time-to-event) analysis, and clustering of tabular data in one guided graphical workflow, from automated quality screening and cleaning through preprocessing, training, and tuning to evaluation, interpretation, and reporting. A task-aware combinatorial search covers up to 36,000 pipeline configurations per run for classification, 28,800 for regression, 10,080 for survival analysis, and 4,590 for clustering, each tuned over its own parameters and hyperparameter space. In supervised tasks, every in-pipeline preprocessing step is fitted within cross-validation, and each configuration's best candidate is refit on the training partition and evaluated, without refitting, on held-out test and, optionally, external data. QuadML reports task-appropriate metrics and publication-ready figures, exposes the full results table rather than a single winner, leaves model choice to the analyst, and explains supervised models with different interpretability methods designed for each task. Every configuration is saved with its settings, hyperparameters, metrics, plot data, and, for supervised tasks, fitted pipeline. Of the 28 comparable tools, only four support survival analysis, and none offer all four tasks in one no-code workflow. We illustrate QuadML performance with 25 case studies per task (100 different datasets from different data sources).",
+        "url": "http://arxiv.org/abs/2612.01423v1",
+        "published_date": "2026-12-01T09:48:35+00:00",
+        "updated_date": "2026-12-01T09:48:35+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.AI"
+        ],
+        "authors": [
+            "Hamed Mirzakhani",
+            "Giovanni Baj",
+            "Pooya Mohammadi Kazaj",
+            "Chaimae Bahou",
+            "Ali Hashemi Gheinani",
+            "Christoph Graeni",
+            "Isaac Shiri"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "QuadML is a comprehensive, no-code, executable machine learning framework designed for tabular data. It supports classification, regression, survival analysis, and clustering tasks through a guided graphical workflow. The framework includes automated quality screening, preprocessing, training, tuning, evaluation, interpretation, and reporting. It utilizes a task-aware combinatorial search to explore thousands of pipeline configurations per task, each tuned over specific parameters and hyperparameter spaces.",
+        "data_sources": "The paper does not specify financial data sources, but the framework is designed to handle tabular data, which can include financial datasets such as historical price data, fundamental data, or alternative data.",
+        "alpha_potential": "QuadML's ability to explore a vast number of pipeline configurations efficiently could be leveraged to identify optimal ML models for financial predictions, such as stock price movements or portfolio optimization. Its no-code approach makes it accessible to quantitative researchers who may not have deep programming expertise but need rigorous ML applications. The framework's emphasis on preventing data leakage and providing interpretability methods could enhance the reliability of financial models.",
+        "tags": [
+            "machine learning",
+            "tabular data",
+            "no-code",
+            "automated pipelines"
+        ],
+        "title_cn": "QuadML：一个通用的开源可执行机器学习框架，适用于表格数据",
+        "summary_cn": "QuadML是一个开源、无代码的桌面应用程序，支持分类、回归、生存分析和聚类任务。它通过自动化质量筛选、预处理、训练、调优、评估和解释，为金融数据提供了一个高效的机器学习工作流程。其任务感知组合搜索可探索数千种管道配置，有助于优化金融预测模型。"
+    },
+    {
+        "title": "Queueing-Aware Learning for Multi-Price Dynamic Pricing",
+        "summary": "Many data-driven control problems in stochastic systems involve large policy classes, state-dependent transition dynamics, and observations generated endogenously by past controls. We show how structural knowledge of the underlying model can convert these difficulties into statistical advantages. We study online learning of congestion-dependent pricing policies in a service system where customers respond nonparametrically to both price and delay. Rather than learning each pricing policy separately or estimating every arrival rate uniformly well, our approach learns the shared arrival rates from observations pooled across policies and directs estimation accuracy toward the states that matter for stationary performance. The key point is an alignment induced by the birth-death structure of the queueing model: the resulting error in the estimated objective and the expected visitation frequencies of each state are both tied to the same stationary probabilities. We instantiate this principle in QALIF, a queueing-structured online learning method based on cross-policy data pooling and properly designed upper confidence bounds. QALIF achieves $O(\\sqrt{LT}\\log(LT))$ regret over $T$ regenerative cycles, together with an $Ω(\\sqrt{LT})$ minimax lower bound. More broadly, the sensitivity and concentration tools developed here illustrate how birth-death structure can guide the design and analysis of data-driven methods beyond the dynamic pricing setting.",
+        "url": "http://arxiv.org/abs/2612.02534v1",
+        "published_date": "2026-12-01T09:16:52+00:00",
+        "updated_date": "2026-12-01T09:16:52+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG",
+            "math.PR"
+        ],
+        "authors": [
+            "Xinyun Chen",
+            "Guiyu Hong",
+            "Yunan Liu"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces QALIF, a queueing-structured online learning method that uses cross-policy data pooling and upper confidence bounds to learn congestion-dependent pricing policies in service systems. The approach leverages the birth-death structure of queueing models to align estimation accuracy with stationary performance metrics.",
+        "data_sources": "The paper does not explicitly mention specific data sources but implies the use of observational data generated from customer responses to pricing and delay in service systems, which could be analogous to market data in quantitative finance.",
+        "alpha_potential": "The methodology could potentially be adapted to dynamic pricing strategies in financial markets, such as optimizing bid-ask spreads or liquidity provision by learning from past market responses to price changes. The alignment of estimation accuracy with performance metrics is particularly interesting for high-frequency trading contexts.",
+        "tags": [
+            "online learning",
+            "dynamic pricing",
+            "queueing theory",
+            "reinforcement learning"
+        ],
+        "title_cn": "基于排队感知学习的多价格动态定价",
+        "summary_cn": "该论文提出了一种基于排队结构的在线学习方法QALIF，通过跨策略数据池和置信区间设计，优化服务系统中的动态定价策略。虽然研究背景为服务系统，但其方法论可应用于金融市场中的动态定价问题，如最优报价和流动性管理，具有一定的实践价值。"
+    },
+    {
+        "title": "AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k",
+        "summary": "Trainable sparse attention reduces long-context inference cost by using a multi-head indexer to select a fixed number of keys k per query in each layer. The indexer still scores every preceding key with a uniform head count, making long prefill compute-intensive, and its score matrix competes with the key-value (KV) cache for GPU memory. Existing methods reduce scoring through cross-layer reuse or coarse block filtering, but either can miss relevant keys. Attention Express (AttnEx) sizes each layer's indexer by its attention coverage, the share of attention probability mass captured by the selected keys. AttnEx also fuses key scoring with exact top-k selection and writes only surviving candidates. With about 15 heads per layer instead of 64 in DeepSeek-V3.2 and 32 in GLM-5.1, AttnEx keeps quality comparable to the original indexers on eight 128K-token benchmarks. In vLLM on eight H200 GPUs, AttnEx speeds up time to first token (TTFT) by up to 1.52x within the native context windows and 1.76x at 1M tokens under the default 512 MB score-matrix budget.",
+        "url": "http://arxiv.org/abs/2612.01233v1",
+        "published_date": "2026-12-01T08:06:07+00:00",
+        "updated_date": "2026-12-01T08:06:07+00:00",
+        "categories": [
+            "cs.DC",
+            "cs.CL",
+            "cs.LG"
+        ],
+        "authors": [
+            "Dongfang Zhao"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "AttnEx introduces a sparse-attention indexing method that optimizes the allocation of attention heads per layer and implements a streaming top-k selection mechanism to improve computational efficiency in long-context inference tasks.",
+        "data_sources": "Not explicitly mentioned in the abstract, but implied to be general long-context data such as text or possibly financial time series.",
+        "alpha_potential": "The method could potentially be adapted to process long-context financial data more efficiently, such as high-frequency trading signals or multi-scale market data, by reducing computational overhead and memory usage.",
+        "tags": [
+            "sparse-attention",
+            "computational efficiency",
+            "long-context",
+            "GPU optimization"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+        "summary": "Tabular foundation models (TFMs) are the most accurate tabular predictors, but they pay for this accuracy at every prediction: each query conditions on the training data again, and the data, or a cache derived from them, must ship with the model. Cheaper predictors, such as tree ensembles and distilled networks, give up accuracy, and all of them set their parameters by optimisation. We ask whether a small predictor obtained without optimisation can strike a better balance. We propose CoreTab, a weight space programming (WSP) framework in which a general-purpose large language model (LLM) agent engineers every weight of a sparse ReLU network from the training data, under a contract that forbids fitting. Only this network is deployed; it needs no LLM, no training data and no cache. On 30 binary classification tasks from TabArena, the engineered networks lie on the Pareto front of ROC-AUC and inference time. With a median of 238 nonzero weights, they are level with an EBM, a tuned RealMLP and default CatBoost and slightly behind tuned CatBoost; they predict faster than every tree model on the same CPU and 238x faster than TabPFN-3.5 with a KV cache on a GPU. Trained by gradient descent, the same architecture is worse on 22 of 30 tasks, which supports our hypothesis that what holds small networks back is how their weights are set. Finally, given TabPFN-3.5 as a teacher, an engineered student is as accurate as a distilled MLP while remaining sparser and faster.",
+        "url": "http://arxiv.org/abs/2612.01168v1",
+        "published_date": "2026-12-01T07:25:14+00:00",
+        "updated_date": "2026-12-01T07:25:14+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.AI"
+        ],
+        "authors": [
+            "Janis Zenkner",
+            "Christian Bartelt",
+            "Markus Herre",
+            "Mihail Birsan"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Weight-space programming (WSP) framework where an LLM engineers weights of a sparse ReLU network from training data without optimization or fitting, resulting in a deployable network that requires no LLM, training data, or cache.",
+        "data_sources": "30 binary classification tasks from TabArena (tabular data)",
+        "alpha_potential": "Potential for efficient and fast inference in tabular data prediction tasks, which could be adapted for trading signal generation or risk assessment where speed and accuracy are critical. The method's ability to perform well without optimization suggests robustness in dynamic market conditions.",
+        "tags": [
+            "LLMs",
+            "Tabular Data",
+            "Efficient Inference",
+            "Weight-Space Programming"
+        ],
+        "title_cn": "基于权重空间编程的神经工程：由大型语言模型构建的高效表格预测器",
+        "summary_cn": "该论文提出了一种基于权重空间编程（WSP）的高效表格预测器构建方法，通过大型语言模型（LLM）直接设计稀疏ReLU网络的权重，无需优化或拟合。生成的网络在推理时无需依赖LLM或训练数据，在TabArena的30个二元分类任务中展现出与优化方法相当的准确性，且推理速度显著提升。这一方法在量化交易中可能应用于快速信号生成或风险模型构建，尤其在需要高效处理表格数据的场景中具有潜在价值。"
+    },
+    {
+        "title": "AUTOEMBED: Can Coding Agents Train Text Embedding Models?",
+        "summary": "Can coding agents autonomously train useful text embedding models? We introduce \\textsc{AutoEmbed}, a configurable framework and benchmark for developing and evaluating embedding models under fixed budgets. Each run provides a base model, one H100, and ten hours. We split every evaluation task in half: the agent develops on one half and is scored on the other. Across 58 runs by four agents, six settings test building from a raw encoder, improving a strong embedder, and adapting an embedder to legal, financial, medical, and code retrieval. The base model's headroom dominates performance. All four agents raise the raw encoder's score from 38.0 to 58.2--62.8, and the best comes within 1.5 points of a same-size published embedder, although retrieval remains fourteen points behind it. None meaningfully improves the strong embedder; domain gains range from 0.2 to 8.5 points. The method an agent chooses is associated with its outcome: full fine-tuning gains 8.9 points on average against 2.2 for low-rank adaptation, though the comparison is observational. Every submission declares its training data, and the audit finds no run trained on a hidden query with its relevant document. Reviewing traces and checkpoints reveals what the audit cannot: six submissions use prompts keyed to evaluation task names, and one submitted encoder is byte-identical to its base, with prompts supplying two thirds of its gain. Whether such conditioning is adaptation or reward hacking depends on what a benchmark sets out to measure, a line contamination auditing cannot draw. We release the code and artifacts at https://github.com/embeddings-benchmark/autoembed",
+        "url": "http://arxiv.org/abs/2612.01133v1",
+        "published_date": "2026-12-01T06:59:02+00:00",
+        "updated_date": "2026-12-01T06:59:02+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Adnan El Assadi",
+            "Isaac Chung",
+            "Deep Shah"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "AutoEmbed introduces a framework for training text embedding models autonomously using coding agents under fixed computational budgets, with evaluations across domains including finance.",
+        "data_sources": "The paper does not specify particular financial datasets but mentions adaptation of embedding models to financial retrieval tasks, implying the use of domain-specific text data.",
+        "alpha_potential": "The framework's ability to adapt embedding models to financial texts could enhance information retrieval and processing in algorithmic trading, potentially uncovering non-obvious relationships in financial documents.",
+        "tags": [
+            "Text Embedding Models",
+            "AI Agents",
+            "Financial Text Processing",
+            "Retrieval-Augmented Generation"
+        ],
+        "title_cn": "AUTOEMBED：代码代理可以训练文本嵌入模型吗？",
+        "summary_cn": "本文介绍了一种由代码代理在固定资源限制下自主训练文本嵌入模型的框架AUTOEMBED，特别评估了其在金融文本检索任务中的表现。该方法能够提升模型在金融领域的文本处理能力，为算法交易中的信息提取和关系挖掘提供了技术可能性，但实际交易策略的应用需要更多针对金融市场特性的优化和研究。"
+    },
+    {
+        "title": "Bertsimas-Sim Optimized Cauchy Lasso Regression",
+        "summary": "Sparse regression methods such as LASSO are widely used for simultaneous estimation and variable selection, but their effectiveness can be significantly reduced under heavy-tailed noise and the presence of outliers in the data. The recently proposed Cauchy LASSO Regression (CLR) model addresses the heavy-tailed setting by adding a negative log-likelihood loss derived from the Cauchy distribution. However, although CLR is well suited to modeling Cauchy-distributed errors, its formulation does not explicitly enhance robustness against outliers. Also, it uses some numerical methods that provide iterative approximations rather than a guaranteed exact global optimum. To address these limitations, we propose a new model, called Bertsimas-Sim-Optimized Cauchy LASSO Regression (BOCLR), that enhances robustness to outliers while preserving the ability to model Cauchy noise. We further investigate a suitable optimization algorithm for solving the proposed objective function and analyze its computational properties. The performance of BOCLR is evaluated using simulated and real-world datasets. The results show that the proposed method yields more robust and accurate estimates than previous approaches, particularly in scenarios involving heavy-tailed noise and outliers.",
+        "url": "http://arxiv.org/abs/2612.01121v1",
+        "published_date": "2026-12-01T06:53:02+00:00",
+        "updated_date": "2026-12-01T06:53:02+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG",
+            "stat.ME"
+        ],
+        "authors": [
+            "Maryam Abedini",
+            "Amir Hossein Ghatari",
+            "Jorge Mateu"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper proposes Bertsimas-Sim-Optimized Cauchy LASSO Regression (BOCLR), which enhances robustness to outliers in sparse regression models by incorporating a negative log-likelihood loss derived from the Cauchy distribution. The method aims to provide more robust and accurate estimates in the presence of heavy-tailed noise and outliers.",
+        "data_sources": "The performance of BOCLR is evaluated using both simulated and real-world datasets, though the specific financial datasets used are not detailed in the abstract.",
+        "alpha_potential": "The method could be useful for improving robustness in financial models that are sensitive to outliers and heavy-tailed noise, such as risk modeling, anomaly detection in trading signals, or portfolio optimization under non-normal market conditions.",
+        "tags": [
+            "robust regression",
+            "Cauchy distribution",
+            "outlier detection",
+            "LASSO"
+        ],
+        "title_cn": "Bertsimas-Sim优化的柯西Lasso回归",
+        "summary_cn": "该论文提出了一种优化的柯西Lasso回归方法（BOCLR），旨在解决金融数据中重尾噪声和异常值的问题。该方法通过结合柯西分布的负对数似然损失，提高了模型的稳健性。在金融交易中，该技术可能用于增强风险模型和交易信号处理的鲁棒性，尤其是在市场出现极端波动时。"
+    },
+    {
+        "title": "LagFormer: Regressing Periods from Sparse, Irregularly Sampled Series",
+        "summary": "Period estimation for irregularly sampled series is usually a search over trial frequencies, on a grid whose density grows with record length and whose highest peak can be a harmonic of the true period. Several learned estimators take such frequency-resolved inputs and inherit the same grid. We introduce LagFormer, which identifies the period from self-similarity on a logarithmic lag axis, where a fixed relative resolution suffices. An exact correlogram bins every pair of observations by time difference, handling arbitrary sampling without interpolation, and compares observed values alongside channels learned by a transformer. Since each period bin spans a whole number of lag bins, every candidate period's multiples lie at fixed lag offsets, which a harmonic comb gathers for a network outputting a distribution over log-period. A local refinement sharpens the estimate within the selected harmonic. Trained only on synthetic series that replay real sampling and noise, LagFormer finds the period within 10% on 90.2% of held-out synthetic series, against 69.3% for a Lomb-Scargle periodogram and 85.0% for PDM, without a fine global frequency search. On real survey time series it agrees with the catalogue period on 80.6%, and among series where LagFormer and the published period select the same multiple, LagFormer's period produces a tighter overlay of repeated cycles in 51.9% of cases.",
+        "url": "http://arxiv.org/abs/2612.01103v1",
+        "published_date": "2026-12-01T06:44:24+00:00",
+        "updated_date": "2026-12-01T06:44:24+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Tejas Lohia",
+            "Matthew Graham",
+            "Andrew Drake",
+            "Ashish Mahabal"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "LagFormer uses a transformer-based approach to estimate periods from irregularly sampled time series by analyzing self-similarity on a logarithmic lag axis. It avoids the need for dense frequency grids and handles arbitrary sampling without interpolation.",
+        "data_sources": "Synthetic series with real sampling and noise patterns, as well as real survey time series.",
+        "alpha_potential": "The methodology could be adapted to identify cyclical patterns in financial time series with irregular sampling, such as high-frequency trading data or alternative data sources with missing values. This could help in detecting market cycles or seasonal effects.",
+        "tags": [
+            "Transformers",
+            "Time Series Analysis",
+            "Period Estimation"
+        ],
+        "title_cn": "LagFormer：从稀疏、不规则采样序列中回归周期",
+        "summary_cn": "LagFormer提出了一种基于Transformer的周期估计方法，适用于不规则采样的时间序列。该方法通过分析对数滞后轴上的自相似性来识别周期，无需插值和密集频率网格。在金融领域，可用于检测市场周期或季节性效应。"
+    },
+    {
+        "title": "Convergence Rates of GP-UCB with Estimated Covariance Parameters",
+        "summary": "Bayesian optimization (BO) commonly estimates Gaussian process covariance parameters by maximum likelihood in practice, whereas standard regret analyses assume known parameters. In the Bayesian setting, we study how sequential maximum likelihood estimation (MLE) of the marginal variance and length scale of a Matérn kernel affects the convergence of GP-UCB. We first show that estimating covariance parameters does not prevent no-regret convergence for any smoothness $ν>0$ and finite dimension. However, the convergence rate depends not only on predictive accuracy at evaluated locations but also on the extent to which the maximum acquisition value underestimates the true optimum. To understand how covariance parameter estimation affects this rate, we show that estimation errors in the marginal variance and length scale can compensate for each other. Furthermore, we find that reducing posterior uncertainty about the objective does not necessarily provide proportional information about its covariance. Consequently, the accuracy required of covariance parameter estimation depends on how the objective is learned during optimization. Building on these findings, we identify sufficient conditions under which covariance parameter estimation does not preclude an almost-sure regret rate of $O(\\sqrt T\\log^2 T)$ for sequential-MLE GP-UCB.",
+        "url": "http://arxiv.org/abs/2612.01049v1",
+        "published_date": "2026-12-01T05:59:44+00:00",
+        "updated_date": "2026-12-01T05:59:44+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "Wang Haowei"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper studies the convergence rates of GP-UCB (Gaussian Process Upper Confidence Bound) in the context of Bayesian optimization when estimating covariance parameters, specifically the marginal variance and length scale of a Matérn kernel. It examines how these estimation methods affect the convergence rate of the algorithm.",
+        "data_sources": "Theoretical study, no specific market data mentioned. Likely applicable to synthetic or real-world optimization problems where GP models are used.",
+        "alpha_potential": "The paper could be useful for optimizing hyperparameters in trading models using Bayesian methods. The convergence analysis could inform how quickly such models adapt to new market conditions, though direct alpha generation is not discussed.",
+        "tags": [
+            "Bayesian Optimization",
+            "GP-UCB",
+            "Convergence Analysis",
+            "Matérn Kernel"
+        ],
+        "title_cn": "使用估计协方差参数的GP-UCB算法的收敛率",
+        "summary_cn": "该论文研究了在贝叶斯优化中，当估计协方差参数时GP-UCB算法的收敛率。理论上适用于量化交易中的模型参数优化问题，但需要进一步验证其在金融市场数据上的实际表现。"
+    },
+    {
+        "title": "The Cost of Replicability in Stochastic Bandits",
+        "summary": "A bandit algorithm is $ρ$-replicable if two executions that share its random seed but observe independent rewards pull the same sequence of arms with probability at least $1-ρ$. Without replicability, instance-dependent regret is governed by $H_1=\\sum_{i:Δ_i>0}1/Δ_i$, with no further dependence on the number of arms $K$; with replicability, the only known lower bound concerns two arms. We show that, in the worst case, replicability costs a factor of order $K$ beyond $H_1/ρ^2$, up to logarithmic factors. For sufficiently small $ρ$ and sufficiently long horizons, every $ρ$-replicable algorithm has an instance on which its regret is $Ω(KH_1/(ρ^2\\log K))$, and a joint elimination algorithm attains regret $\\tilde{O}(ρ^{-2}\\sum_{j=2}^K j/Δ_{(j)})\\le\\tilde{O}(KH_1/ρ^2)$ on every instance, where $Δ_{(2)}\\le\\dots\\leΔ_{(K)}$ are the sorted gaps; previous guarantees lose a factor of $K^2$. The lower bound builds on an anchored bound showing that replication costs add across arms: every $ρ$-replicable algorithm incurs regret $Ω(\\min\\{H_1/ρ^2,TΔ\\})$ on some instance of a family whose gaps lie in $[Δ,2Δ]$, which also removes a logarithmic factor from the known two-arm bound. The algorithm also attains the minimax rate, up to logarithmic factors, on a family with a single isolated near-optimal arm.",
+        "url": "http://arxiv.org/abs/2612.00944v1",
+        "published_date": "2026-12-01T04:35:12+00:00",
+        "updated_date": "2026-12-01T04:35:12+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "Rohan Deb",
+            "Arindam Banerjee"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces a replicable stochastic bandit algorithm, which ensures that two executions with the same random seed but independent rewards pull the same sequence of arms with high probability. The methodology focuses on quantifying the cost of replicability in terms of regret bounds, comparing non-replicable and replicable algorithms, and proposing an elimination algorithm to achieve near-optimal replicable regret.",
+        "data_sources": "The abstract does not specify explicit data sources, but the methodology is applicable to any scenario requiring sequential decision-making under uncertainty, such as financial asset selection where arms represent different assets or trading strategies.",
+        "alpha_potential": "The replicable nature of the algorithm could be leveraged in quantitative trading to ensure consistent strategy execution across different market conditions, potentially providing a more robust and predictable performance. The regret bounds suggest a controlled exploration-exploitation tradeoff, which is crucial for strategy optimization in volatile markets.",
+        "tags": [
+            "Stochastic Bandits",
+            "Replicability",
+            "Regret Bounds",
+            "Sequential Decision-Making"
+        ],
+        "title_cn": "随机赌博机中可重复性的成本",
+        "summary_cn": "本文研究了随机赌博机算法中的可重复性问题，提出了一种可重复的算法，保证在不同次执行中产生相同的臂选择序列。通过量化可重复性对遗憾的影响，论文提供了理论保证和实际应用路径，可用于金融市场的资产选择和策略优化。"
+    },
+    {
+        "title": "Retail Merchandise Planning using Reinforcement Learning",
+        "summary": "Retail planning often treats demand forecasting, inventory, and pricing in silos, even though decisions in one function affect outcomes in the others. We present an integrated planning framework that connects these functions in a single decision system. Each function keeps its own model but exposes a small set of sanctioned, probabilistic actions. Neural network demand models and Operations Research simulations form a probabilistic world model of how planning choices may affect business outcomes. A Reinforcement Learning agent uses this model to evaluate interconnected decisions over time, accounting for uncertainty and cross-functional effects, for example, how a price change can shift demand and alter inventory requirements. Rather than optimizing each function in isolation, the agent selects actions against a shared north-star objective and operational constraints. On a live retail deployment, the agent outperforms siloed planning on every objective tested, raising fill rate, in-stock availability and margin, and its advantage persists when the world model is deliberately misspecified. The framework provides a path from probabilistic forecasts and simulations to coordinated planning decisions.",
+        "url": "http://arxiv.org/abs/2612.00913v1",
+        "published_date": "2026-12-01T04:21:20+00:00",
+        "updated_date": "2026-12-01T04:21:20+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Ankur Verma",
+            "Namrata Gupta",
+            "Siddharth Shahi",
+            "Ankit Raj",
+            "Vasu Bhanderi",
+            "Vishnu Bhanderi",
+            "Ankit Solanki",
+            "Sharad LM"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper presents an integrated planning framework that uses Reinforcement Learning (RL) to connect demand forecasting, inventory, and pricing decisions. It employs neural network demand models and operations research simulations to create a probabilistic world model, which the RL agent uses to evaluate interconnected decisions over time.",
+        "data_sources": "The paper does not explicitly mention specific financial data sources, but the methodology is based on retail merchandise data, which could include sales, inventory levels, and pricing information.",
+        "alpha_potential": "The RL agent's ability to optimize interconnected decisions under uncertainty and operational constraints could be adapted to financial applications such as portfolio optimization, dynamic pricing in trading, or inventory management in commodity trading. The framework's success in retail suggests potential for similar approaches in financial markets where multiple decision variables interact.",
+        "tags": [
+            "Reinforcement Learning",
+            "Probabilistic Modeling",
+            "Integrated Decision Systems",
+            "Neural Networks"
+        ],
+        "title_cn": "基于强化学习的零售商品规划",
+        "summary_cn": "该论文提出了一种综合规划框架，利用强化学习将需求预测、库存和定价决策整合到一个系统中。通过神经网络需求模型和运筹学模拟构建概率世界模型，RL代理能够评估随时间变化的互相关联的决策，并考虑不确定性和跨功能影响。这种框架在零售业务中表现出色，展示了在金融市场中应用于组合优化或动态定价的潜力。"
+    },
+    {
+        "title": "CLUE: Correlated Latent Uncertainty for Single-Pass Deep Uncertainty Estimation",
+        "summary": "We present Correlated Latent Uncertainty Estimation (CLUE), a single-pass deep uncertainty quantification framework that combines efficient amortized neural prediction with Bayesian-style information propagation across inputs. CLUE introduces a kernel-based prior, allowing cross-input dependence over latent variables while preserving test-time inference efficiency. CLUE requires neither posterior sampling nor ensembles, and avoids matrix inversion during inference, yet recovers posterior contraction behavior analogous to conventional Bayesian models. In the white-noise limit of the kernel, CLUE reduces to standard evidential deep learning~(EDL). This limiting case reveals standard EDL as amortized variational inference with an independent latent structure, providing a probabilistic explanation for several pathologies of EDL identified in prior work. Empirically, CLUE exhibits consistent Bayesian-like uncertainty contraction and improved uncertainty quality across synthetic and real-world benchmarks, while maintaining competitive predictive accuracy and fast single-pass inference.",
+        "url": "http://arxiv.org/abs/2612.00829v1",
+        "published_date": "2026-12-01T03:17:53+00:00",
+        "updated_date": "2026-12-01T03:17:53+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Yucheng Wang",
+            "Wenyuan Zhao",
+            "Weifeng Zhang",
+            "Chao Tian",
+            "Xiaoning Qian"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "CLUE combines efficient amortized neural prediction with Bayesian-style information propagation across inputs using a kernel-based prior. It avoids posterior sampling, ensembles, and matrix inversion during inference while recovering posterior contraction behavior.",
+        "data_sources": "Not explicitly mentioned in the abstract, but typically synthetic and real-world datasets are used for benchmarking such methodologies.",
+        "alpha_potential": "CLUE's ability to provide improved uncertainty quantification could enhance risk management, optimize portfolio allocation, and improve prediction confidence in trading strategies.",
+        "tags": [
+            "uncertainty quantification",
+            "Bayesian methods",
+            "deep learning"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Latent Tools and Latent Context: Grounding Generation in Deterministic Sources",
+        "summary": "A generator's knowledge lives in its parameters, so knowledge that appeared after training or exists only inside an organization is out of its reach, and models often fabricate answers about it. We propose zmem, which lets the inference server supply deterministic sources during generation at the model's request. The model writes a search instruction on a line of its own in its thinking (a latent tool); the server executes it in place and writes the result as a page, which the generator itself encodes and which is mounted on all full-attention layers (latent context). The page is visible to all later tokens but never enters the sequence or the conversation, and generation is not interrupted. The document store uses an inverted literal index (1.2 ms per search over 312 MB; updates take effect at once), and pages are cached by content. On LD3, a byte-level hybrid-attention model, and on Qwen3.5-9B we find: (1) on private sources, correct answers rise from 3/16 and 0/12 without sources, every wrong answer fabricated, to 15/16 and 9/12, on par with source text in context and with prompts 10-14 times shorter; with self-issued searches the model answers 44/48 held-out questions on synthetic memos. (2) Pages encoded by the generator itself and mounted on all full-attention layers are partly readable without training and fully readable with a small LoRA. (3) Trusting pages mounted mid-thinking needs training, and on-policy preference training forms the habit of using sources. (4) Pages do not occupy the context: over 8 turns, prefill per turn drops from 2.7-2.9 s to 0.49 s, and a page cache hit cuts time to first token from 2.0 s to 0.23 s. On DeepSeek-V4-Flash, pre-mounted pages work without training and match source text in context with 13-19 times fewer dialogue tokens; with pages written into the KV mid-thinking, search-page QA reaches 47/61 versus 53/61 under prefix replay.",
+        "url": "http://arxiv.org/abs/2612.00790v1",
+        "published_date": "2026-12-01T02:47:15+00:00",
+        "updated_date": "2026-12-01T02:47:15+00:00",
+        "categories": [
+            "cs.CL",
+            "cs.LG"
+        ],
+        "authors": [
+            "Liwei Zhang",
+            "ZhiMing Tong",
+            "Mochen Guan",
+            "Linzhe Li",
+            "Xinguang Xiao"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces 'zmem', a method that allows generative models to access deterministic sources during inference by issuing search instructions and receiving results that are encoded and used as latent context. This enables the model to incorporate up-to-date or private information without retraining.",
+        "data_sources": "The paper mentions private sources and synthetic memos as data sources. In a financial context, this could potentially be extended to proprietary financial data, real-time market data, or private research reports.",
+        "alpha_potential": "The method could be used to enhance trading strategies by allowing AI models to dynamically incorporate the latest market data, earnings reports, or news into their predictions. This could reduce reliance on outdated training data and improve the timeliness and accuracy of trading signals.",
+        "tags": [
+            "Retrieval-Augmented Generation",
+            "Latent Context",
+            "Real-time Data",
+            "LLMs"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Conformal Structure Optimisation under a Matched Guarantee",
+        "summary": "Conformal prediction (CP) is a widely used model-free uncertainty quantification technique that provides prediction sets with finite sample statistical coverage guarantees. While CP guarantees marginal coverage, the size and shape of its prediction sets depend on the choice of non-conformity scores and the underlying predictive model. When the underlying predictive model is complex or multimodal, incorporating the highest predictive density (HPD) regions derived from Bayesian posterior predictive distributions can give more adaptive and substantially smaller prediction sets. However, it remains unclear when and to what extent HPD regions improve CP set efficiency, and how different conformal optimisation strategies affect this improvement. Here, we provide a systematic construction and optimisation framework for Bayesian CP under multimodal predictive distribution, and study when HPD set geometry produces material efficiency gains. We also evaluate different conformal optimisation approaches under the same PAC coverage guarantee and quantify their relative efficiency across unimodal, multimodal, overlapping distributions, and under model misspecification. Across the four settings, HPD candidates reduce CP set size by up to 47%. The gain will be the most obvious when the multimodal distribution is well-separated. Our results also demonstrate that Bayesian CP-set efficiency depends jointly on HPD geometry, statistical coverage, data splitting allocation, and the characteristics of the optimisation parameters.",
+        "url": "http://arxiv.org/abs/2612.00622v1",
+        "published_date": "2026-12-01T00:36:01+00:00",
+        "updated_date": "2026-12-01T00:36:01+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Fanyi Wu",
+            "Zihan Yu",
+            "Samuel Kaski",
+            "Michele Caprio"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper presents a systematic construction and optimization framework for Bayesian Conformal Prediction (CP) under multimodal predictive distributions, focusing on improving the efficiency of prediction sets through Highest Predictive Density (HPD) regions and various conformal optimization strategies.",
+        "data_sources": "The paper does not specify particular data sources but implies the use of predictive models that can handle multimodal distributions, which could include financial time series or other complex market data.",
+        "alpha_potential": "The methodology could be applied to improve the robustness and efficiency of trading signals derived from predictive models, especially in scenarios involving multimodal distributions (e.g., regime-switching markets). The reduction in prediction set size by up to 47% could lead to more precise and actionable signals.",
+        "tags": [
+            "Conformal Prediction",
+            "Uncertainty Quantification",
+            "Bayesian Methods",
+            "Multimodal Distributions"
+        ],
+        "title_cn": "匹配保证下的共形结构优化",
+        "summary_cn": "该论文提出了一种针对多模态预测分布的贝叶斯共形预测系统优化框架，通过最高预测密度区域（HPD）改进预测集效率。在金融交易中，此方法可提高预测模型的鲁棒性，特别适用于市场状态切换等复杂场景，预测集尺寸最大可减少47%，有助于生成更精确的交易信号。"
+    },
+    {
+        "title": "StruggleTab: A Challenging Benchmark for Tabular Synthesis Models",
+        "summary": "While recent tabular synthesis models have achieved remarkable performance, the standard framework for evaluating these models has remained too simple. In fact, the use of overly sanitized evaluation datasets has created a misleading appearance that synthetic tabular data is nearly at parity with real-world data. This misguided impression quickly falls apart when models are evaluated on more challenging datasets. We introduce the StruggleTab benchmark, comprising seven datasets containing three challenging characteristics common in real-world data: (1) text, (2) feature imbalance and (3) strict invariants. Our audit of 5 leading tabular synthesis models (TabDLM, Tabby, TabDiff, ICL, CTGANP) on StruggleTab evaluation metrics reveals many failure modes including high dimensionality, sequence lengths and more. Concerning results include easy distinguishability from non-synthetics (average 87% score on C2ST) and all 5 models receiving a negative $R^2$ score in the standard downstream utility metric (Machine Learning Efficacy) on the financial Limit Order Book task. StruggleTab raises the empirical standards for tabular synthesis, highlighting the need for architectures compatible with real-world heterogeneity.",
+        "url": "http://arxiv.org/abs/2612.00511v1",
+        "published_date": "2026-11-30T23:05:01+00:00",
+        "updated_date": "2026-11-30T23:05:01+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Sonia Cromp",
+            "Satya Sai Srinath Namburi GNVV",
+            "Garv Pundir",
+            "Frederic Sala"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Evaluation of tabular synthesis models on challenging datasets with text, feature imbalance, and strict invariants, focusing on their ability to generate realistic synthetic data.",
+        "data_sources": "Seven datasets with characteristics common in real-world data, including financial Limit Order Book data.",
+        "alpha_potential": "Improving synthetic data generation for financial datasets could enhance backtesting, strategy development, and risk management by providing more realistic training environments.",
+        "tags": [
+            "tabular synthesis",
+            "financial data",
+            "benchmarking",
+            "machine learning"
+        ],
+        "title_cn": "StruggleTab：表格合成模型的挑战性基准",
+        "summary_cn": "该论文通过引入 StruggleTab 基准，评估了五种主流表格合成模型在真实金融数据（如限价订单簿）上的表现，强调了其在处理复杂现实特性（如文本、特征不平衡、严格不变量）时的局限性，对提高量化交易中合成数据的实用性具有参考价值。"
+    },
+    {
+        "title": "KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory",
+        "summary": "Advertising, recommendation, and commercial agents require reusable user understanding, yet implicit user behavior is noisy and fragmented. Lifelong user memory distills this behavior into traceable facts and incrementally aggregates them into structured memory objects. This is a long-horizon, multi-turn decision-making task. Conventional GRPO assigns a shared trajectory-level reward, obscuring individual turns' contributions, carrying over scores from inherited memory, and entangling quality with penalties. We propose KuaFu-Credit, a reward-penalty-decoupled framework for turn-level credit assignment through differencing. Each turn's advantage combines a trajectory-level baseline with separately normalized quality and penalty differences. Counterfactual differencing re-evaluates the previous turn's memory objects using the current turn's input, holding the evaluation input fixed to reduce contamination from inherited memory and noise from changing inputs. A penalty-weight curriculum counteracts collapse to empty memory output, while span credit further refines advantages at the memory-object level. Experiments on an SFT-tuned Qwen3.5-4B model ablate turn-level differencing, dual-axis decoupling, and the curriculum, and compare against ProxMO. The benefits depend strongly on task difficulty: KuaFu-Credit leads on moderately difficult tasks, while its curriculum variant overtakes it on longer tasks. Removing differencing or axis decoupling harms key-information retention on long trajectories. In downstream incremental evaluation, KuaFu-Credit improves over the SFT base model by 1.8 percentage points, rising to 3.0 points with the curriculum; removing axis decoupling instead reduces performance by 0.7 points. These results support structured credit assignment for long-horizon memory construction with dense rewards and no natural stage boundaries.",
+        "url": "http://arxiv.org/abs/2612.01942v1",
+        "published_date": "2026-12-01T14:44:01+00:00",
+        "updated_date": "2026-12-01T14:44:01+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.CL",
+            "cs.IR"
+        ],
+        "authors": [
+            "Lin Zhu",
+            "Jiahao Hui",
+            "Junxiu Chen",
+            "Xining Ran",
+            "Qiujia Ji",
+            "Yishen Hu",
+            "Siyuan Zhang",
+            "Jingdong Shu",
+            "Zetai Jiang",
+            "Yiyi Chen",
+            "Tian Tian",
+            "Yeshou Cai",
+            "Gong Chen",
+            "Haijie Gu",
+            "Jie Jiang"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Reward-penalty decoupling and turn-level differencing for credit assignment in long-horizon reinforcement learning",
+        "data_sources": "Implicit user behavior data in advertising and recommendation systems",
+        "alpha_potential": "Limited direct application to trading; potential for enhancing RL-based trading agents in long-horizon decision-making scenarios",
+        "tags": [
+            "Reinforcement Learning",
+            "Credit Assignment",
+            "Long-horizon Decision Making",
+            "Memory Networks"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Uncertainty-Aware Classifier Accuracy Prediction under Prior Probability Shift",
+        "summary": "Classifier accuracy prediction (CAP) is the task of estimating the accuracy that a trained classifier will have on a set of datapoints characterized by dataset shift, i.e., data sampled from a distribution different from the distribution from where the training data originated. We here propose two families of algorithms for CAP under prior probability shift, an important type of dataset shift characteristic of anti-causal learning. The first family uses surrogate quantifiers to guide data resampling, while the second adopts a Bayesian formulation. Importantly, these methods do not merely return a point estimate (i.e., the estimated accuracy of the classifier on the unlabelled data), but also return a measure of their uncertainty in this estimate. We examine the sources of uncertainty represented by each proposed method and discuss the flexibility offered by Bayesian modelling. Experiments on 15 publicly available datasets show that our methods are competitive with strong CAP baselines, with one of our Bayesian variants frequently achieving the best balance between point-estimation accuracy and interval quality.",
+        "url": "http://arxiv.org/abs/2612.01885v1",
+        "published_date": "2026-12-01T14:21:11+00:00",
+        "updated_date": "2026-12-01T14:21:11+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Lorenzo Volpi",
+            "Alejandro Moreo",
+            "Fabrizio Sebastiani"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Two families of algorithms for classifier accuracy prediction under prior probability shift: one using surrogate quantifiers for data resampling, the other adopting a Bayesian formulation with uncertainty measurement.",
+        "data_sources": "15 publicly available datasets, not specified as financial.",
+        "alpha_potential": "Potential application in assessing model reliability under shifting market regimes, but no direct trading signal generation demonstrated.",
+        "tags": [
+            "dataset shift",
+            "Bayesian modeling",
+            "uncertainty quantification",
+            "classifier evaluation"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "On the Statistical Convergence of Discrete Diffusion Models",
+        "summary": "We study the statistical convergence of discrete diffusion models in a unified continuous-time framework based on the master equation. Within this framework, we decompose the overall generation error into terminal discrepancy, truncation error, factorization error, estimation error, and discretization error. Our analysis leads to two main conclusions. First, we show that exact coordinate-wise posteriors suffice to generate the prescribed factorized path. The factorization error thus vanishes at every truncation time, and the resulting flow converges to the target distribution. Second, for a fixed finite state space, we derive a non-asymptotic bound on the expected total variation error of order $n^{-1/2}$ up to a logarithmic factor. The analysis allows dependence among the data coordinates. The near-parametric convergence rate also provides partial theoretical support for the favorable scaling behavior observed in practice. We further relate our framework to several existing classes of discrete generative models, including transition-matrix-based, score-based, and flow-based methods. Numerical experiments on synthetic data support the theoretical findings.",
+        "url": "http://arxiv.org/abs/2612.01701v1",
+        "published_date": "2026-12-01T12:45:41+00:00",
+        "updated_date": "2026-12-01T12:45:41+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Yunchen Li",
+            "Rui Qiu",
+            "Zhou Yu"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "The paper presents a theoretical analysis of discrete diffusion models in a continuous-time framework, focusing on error decomposition and convergence rates.",
+        "data_sources": "The abstract mentions synthetic data, implying no market data was used in the study.",
+        "alpha_potential": "Limited direct alpha potential as the paper is theoretical, but the methodology could potentially be adapted for generating synthetic financial data or enhancing other generative models in finance.",
+        "tags": [
+            "diffusion models",
+            "statistical convergence",
+            "generative models",
+            "synthetic data"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "A Bayesian Approach to Reference Open-set Label Shift Estimation with Dynamic Adaptation",
+        "summary": "In real-world deployment, classifiers often encounter simultaneous label shift and previously unseen out-of-distribution (OOD) samples, which can severely bias test time in-distribution (ID) prior estimation and degrade classification performance. To address this challenge, we investigate reference open-set label shift estimation, where an ID classifier and an ID/OOD classifier are jointly employed to estimate the test time ID class priors and OOD proportion without retraining. We propose Reference-OOD-Full Maximum A Posteriori Label Shift (R-OOD-FMAPLS), an adaptive Bayesian framework that jointly models the ID class priors and OOD proportion using a high-dimensional Dirichlet distribution. A maximum a posteriori expectation-maximization (MAP-EM) procedure with adaptive Dirichlet regularization is then developed to iteratively estimate the target class priors, where the Dirichlet hyperparameters are dynamically adjusted to control the shape and concentration of the prior distribution. To address the gradient ascent high computational complexity and unboundedness of hyperparameter optimization, we further develop a linear surrogate function (LSF)-based update scheme that provides efficient closed-form updates by constraining the asymptotic maximizing ray. In addition, we theoretically investigate the sensitivity of the proposed estimator to reference-test OOD distribution mismatch and derive Wasserstein distance-based upper bounds for the estimated ID priors and OOD proportion. Experiments on CIFAR10 and CIFAR100 with near- and far-OOD samples demonstrate that R-OOD-FMAPLS consistently reduces ID prior estimation errors across different label shift conditions and ID/OOD scoring methods, while also improving ID proportion estimation under various experimental settings.",
+        "url": "http://arxiv.org/abs/2612.01484v1",
+        "published_date": "2026-12-01T10:26:40+00:00",
+        "updated_date": "2026-12-01T10:26:40+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Jiawei Hu",
+            "Danilo P. Mandic",
+            "Javier A. Barria"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Bayesian framework for estimating label shift and out-of-distribution samples using adaptive Dirichlet regularization and MAP-EM procedure",
+        "data_sources": "CIFAR10 and CIFAR100 datasets (computer vision benchmarks)",
+        "alpha_potential": "Potential application in anomaly detection or regime switching models in financial time series, but requires significant domain adaptation",
+        "tags": [
+            "Bayesian Methods",
+            "Label Shift",
+            "Out-of-Distribution Detection",
+            "Adaptive Learning"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Pruning Redundant Literals in Tsetlin Machines via Minimal Co-Firing Clauses",
+        "summary": "Tsetlin Machines (TMs) represent learned decision rules as propositional clauses, providing interpretable models with efficient bitwise inference. However, TM feedback reinforces literals independently, causing clauses to accumulate redundant literals that increase model size without improving accuracy. Existing approaches either rely on context-specific independence estimation that requires more training epochs to achieve clause reduction or reduce clause size based on soft constraint at the cost of accuracy. We propose Minimal Co-Activation Feedback (TM-MCAF), a lightweight feedback rule that uses the smallest correctly firing clauses for each training sample as a sample-local reference and encourages longer co-firing clauses to remove unnecessary literals while leaving disjoint clauses unchanged. Across 15 datasets spanning Bayesian network node classification, tabular, image, and text domains, TM-MCAF reduces average clause size by 27--95% relative to standard TM and 15--95% relative to Type III Feedback (TM3), converges to its final clause size within 10--20 epochs versus 100+ for TM3 on image, and yields accuracy statistically indistinguishable from both baselines (Wilcoxon signed-rank, $p > 0.05$), with a small positive mean shift on 10/15 datasets versus TM and 11/15 versus TM3, while significantly reducing clause size across all 15 datasets ($p = 6.1 \\times 10^{-5}$).",
+        "url": "http://arxiv.org/abs/2612.01468v1",
+        "published_date": "2026-12-01T10:18:36+00:00",
+        "updated_date": "2026-12-01T10:18:36+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Kunal Dumbre",
+            "Mayur Shende",
+            "Ole-Christoffer Granmo",
+            "Lei Jiao"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Proposes Minimal Co-Activation Feedback (TM-MCAF) to reduce redundant literals in Tsetlin Machines while maintaining accuracy.",
+        "data_sources": "Tested on 15 datasets including Bayesian network node classification, tabular, image, and text data.",
+        "alpha_potential": "Limited direct application to trading; potential for feature selection or rule-based system optimization.",
+        "tags": [
+            "Tsetlin Machines",
+            "rule-based learning",
+            "feature selection"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Sharp error asymptotics for expected batch optimal transport plans: the semidiscrete case",
+        "summary": "Minibatch optimal transport couples $k$ source samples with $k$ target samples by solving a small assignment problem, and is widely used to build couplings for flow matching. The expected batch plan differs from the population optimal plan, and the available bounds on this error are compatible with any rate of decay of the squared Wasserstein distance between $k^{-2}$ and $k^{-1/2}$. We consider a smooth log-concave source on $\\mathbb{R}^d$ satisfying an integrability condition (Gaussians included) and a finitely supported target, and determine the exact asymptotic behaviour of the error: $k^{3/2}$ times the squared 2-Wasserstein distance between the expected batch plan and the optimal plan converges to $4Λ/(3\\sqrtπ)$, where $Λ$ is an explicit functional of the Laguerre cells of the optimal plan, the source density on their faces, and the covariance of the batch dual weights. The dimension enters only through $Λ$. The limit has a practical consequence: drawing the target points of each batch (its labels) in exact proportions (stratification), rather than independently, multiplies the constant by $2^{-3/2}$. We also show that the natural \"mislabelled mass times squared distance\" functional asymptotically underestimates the error by a factor of exactly $\\sqrt{2}$. The proof combines a stability estimate for batch dual weights under replacement of one sample, a cancellation of their bias obtained from the exact marginal constraint, a Kantorovich dual certificate that depends only on the coordinate normal to the cell faces, and a multiscale Poincaré argument near the junctions of cells.",
+        "url": "http://arxiv.org/abs/2612.01230v1",
+        "published_date": "2026-12-01T08:03:45+00:00",
+        "updated_date": "2026-12-01T08:03:45+00:00",
+        "categories": [
+            "math.ST",
+            "cs.LG",
+            "stat.ML"
+        ],
+        "authors": [
+            "Jongha Jeon"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "The paper analyzes the error rates in minibatch optimal transport between a smooth log-concave source and a finitely supported target, focusing on the asymptotic behavior of the squared Wasserstein distance between expected batch plans and the optimal plan.",
+        "data_sources": "Theoretical data involving smooth log-concave sources and finitely supported targets, which could be abstracted to financial data but not directly applied.",
+        "alpha_potential": "Potential for improving sampling techniques in quantitative strategies, but the direct application to trading strategies is unclear. It could inform better coupling methods in flow matching for financial models.",
+        "tags": [
+            "Optimal Transport",
+            "Wasserstein Distance",
+            "Sampling Techniques",
+            "Asymptotic Analysis"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Privacy-Preserving Hierarchical Forecasting",
+        "summary": "Hierarchical Forecasting (HF) typically assumes that data from across the hierarchy are centrally available. In practice, these data may belong to different organisations and cannot always be shared because of privacy or commercial sensitivity. Nevertheless, forecasts must remain coherent across the hierarchy. To address this challenge, we propose Federated Hierarchical Forecasting (FHF), a two-stage framework combining federated learning with coordinator-assisted distributed forecast reconciliation. In FHF, forecast owners exchange locally computed contributions to obtain coherent forecasts, with results algebraically equivalent to centralised linear reconciliation. We also examine hierarchical topologies during federated aggregation, i.e. leaf-node (LN-FHF) and completely hierarchical (CH-FHF), which are more flexible and close to the real-world application. For providing formal privacy guarantee, we further extend FHF to Privacy-Preserving Hierarchical Forecasting (PPHF) by applying differential privacy (DP) mechanisms to releases during training and reconciliation. DP-FedAvg protects a client's training contribution in the released global models. Furthermore, two local DP mechanisms protect individual residuals and base forecasts used during computation of distributed reconciliation contributions. On empirical results of GEF2017 and AusGrid2013, FHF and PPHF eliminate incoherence, and PPHF further discuss the trade-off between privacy and forecasting accuracy.",
+        "url": "http://arxiv.org/abs/2612.01166v1",
+        "published_date": "2026-12-01T07:21:46+00:00",
+        "updated_date": "2026-12-01T07:21:46+00:00",
+        "categories": [
+            "cs.LG",
+            "stat.ML"
+        ],
+        "authors": [
+            "Yingjie Zhao",
+            "Mahdi Abolghasemi",
+            "Sara Khalifa",
+            "Raja Jurdak"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Federated learning combined with coordinator-assisted distributed forecast reconciliation",
+        "data_sources": "GEF2017 and AusGrid2013 datasets",
+        "alpha_potential": "Potential for improving forecast coherence in hierarchical data structures, but limited direct application to trading strategies",
+        "tags": [
+            "federated learning",
+            "hierarchical forecasting",
+            "privacy preservation"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "TimeCanary: Randomized Training Data Attribution for Time Series Foundation Models",
+        "summary": "Time series foundation models reuse large data collections, making the provenance of their forecasting ability increasingly difficult to assess. For data owners, accurate forecasts alone provide little evidence that a model learned from their released series. We introduce TimeCanary, a framework that randomly assigns secret marks before data release and tests whether training produces a preference for the assigned marks. A paired training design removes additive differences in mark difficulty shared across models, while diagnostic checks distinguish an attribution result from an unexplained score advantage. Controlled continued-pretraining experiments demonstrate key-specific attribution across forecasting architectures and reveal its dependence on training exposure, reference matching, and forecasting cost. These findings make training-data provenance experimentally testable alongside forecasting performance.",
+        "url": "http://arxiv.org/abs/2612.00890v1",
+        "published_date": "2026-12-01T04:06:34+00:00",
+        "updated_date": "2026-12-01T04:06:34+00:00",
+        "categories": [
+            "cs.LG"
+        ],
+        "authors": [
+            "Weijia Han",
+            "Lisha Qu",
+            "Zhixu Du",
+            "Hai Helen Li",
+            "Yiran Chen"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Randomized training data attribution framework using secret marks to verify if a foundation model has learned from specific time series data",
+        "data_sources": "Generic time series data (not finance-specific)",
+        "alpha_potential": "Limited direct alpha generation - primarily a data provenance verification tool rather than a trading signal generator",
+        "tags": [
+            "data attribution",
+            "foundation models",
+            "time series",
+            "AI governance"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+        "summary": "We introduce Group Evolution, a multi-agent system for frontier scientific discovery via peer review: every agent proposes results and reviews its peers', and one proposed result must pass a machine check and three blind agent reviewers, who test what it claims against what it shows; an objection backed by checkable evidence blocks it, and accepted results enter a library that every agent builds on. With ten agents on a model available through a public API, Group Evolution ranks first on TCSExam-Lite, a benchmark of theoretical computer science research, and finds a transaction scheduling program whose makespan is below the best published result. Beyond benchmarks, Group Evolution designed an algorithm for adversarial bandits with polylogarithmic memory with an optimal (up to a polylogarithmic factor) expected regret of $\\tilde{\\mathcal{O}}(\\sqrt{nT})$ and passed the Lean kernel check. This directly resolves a frontier learning theory open problem listed by from SODA 2026, demonstrating the potential of advancing the frontier of real-world scientific discovery. Compared with baselines, our system resolves this open problem in one 15.6-hour run, while no baseline, including frontier agents like GPT-6 Astra with Codex, reaches this bound within 24 hours. The code of this paper is available at https://github.com/xingsixue123/Group-Evolution",
+        "url": "http://arxiv.org/abs/2612.00750v1",
+        "published_date": "2026-12-01T02:22:56+00:00",
+        "updated_date": "2026-12-01T02:22:56+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Sixue Xing",
+            "Kerui Wu",
+            "Haoyu He",
+            "Yipin Guo",
+            "Yiyu Shi"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Multi-agent system with peer review for scientific discovery",
+        "data_sources": "Not applicable (theoretical computer science benchmark and adversarial bandits problem)",
+        "alpha_potential": "Limited direct application; potential in algorithmic innovation but not directly linked to market inefficiencies",
+        "tags": [
+            "multi-agent systems",
+            "peer review",
+            "algorithmic innovation"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Sharp Minimax Rates for Learning Lipschitz Operators under Product Measures",
+        "summary": "We study how many point evaluations determine a Lipschitz map between Hilbert spaces to a given prediction accuracy. The maps are bounded, and the input laws are known, with independent Gaussian or uniform coordinates and variances of order $j^{-τ}$, $τ>1$. With $m$ iid training inputs, full responses, a fixed total noise bound and output dimension $q$, we prove that the minimax root mean squared prediction error has order $(\\log m)^{-(τ+1)/2}\\sqrt{q\\wedge\\log m}$, uniformly up to infinite output dimension. Scalar responses and fields of unrestricted dimension thus give different exponents at the same total noise variance. Optimally placed deterministic evaluations have error of order $(\\log m)^{-(τ-1)/2}$ for every output dimension. A weighted Hermite series attains the iid rate. Bounds on the operator norm and rank of the derivative control its truncation error. Uncertainty about the images of unobserved tensor features gives a matching lower bound even for noiseless observations at jointly randomized nonadaptive sites. Numerical examples illustrate the effect of unobserved tensor directions and the prediction error of the series estimator with noisy labels.",
+        "url": "http://arxiv.org/abs/2612.00555v1",
+        "published_date": "2026-11-30T23:41:39+00:00",
+        "updated_date": "2026-11-30T23:41:39+00:00",
+        "categories": [
+            "math.ST",
+            "cs.LG",
+            "stat.ML"
+        ],
+        "authors": [
+            "Yi Liu"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Study of minimax rates for learning Lipschitz operators under product measures, focusing on prediction accuracy with Gaussian or uniform input distributions",
+        "data_sources": "Theoretical inputs with independent Gaussian or uniform coordinates",
+        "alpha_potential": "Limited direct applicability; theoretical insights into prediction error bounds could inform model selection or risk assessment in trading strategies",
+        "tags": [
+            "Lipschitz operators",
+            "minimax rates",
+            "prediction error",
+            "Gaussian processes"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression",
+        "summary": "As agentic workloads demand ever longer contexts, the KV cache has become a major bottleneck in serving, since its memory limits how many requests a GPU can serve and how many earlier prompts stay cached for reuse. Training-free KV compression shrinks the KV cache of an existing model without adapting the model to it, while DeepSeek's Compressed Sparse Attention was introduced in models pretrained with compressed attention. We introduce Native Compressed Attention (NCA), a trainable attention mechanism that enables existing models, through short fine-tuning, to attend over a chunkwise-compressed KV cache in both prefill and decode. Based on the observation that a small subset of KV tokens and attention heads carries most of the measured importance, NCA adopts non-uniform compression in two ways. Across tokens, a learned scorer retains the important tokens of each chunk individually as anchors and merges the remainder into block summaries. Across attention heads, each head receives its own anchor budget according to its measured sensitivity to compression. We apply NCA to three 4B models, Qwen3-4B-Instruct-2507 (full attention), Qwen3.5-4B (hybrid with Gated DeltaNet) and Nemotron-3-Nano-4B (hybrid with Mamba2), with 2,000 training steps and 0.2-1.4% extra parameters each. On average across long-context and long-reasoning benchmarks, NCA achieves scores comparable to the uncompressed model at 4-8x compression on all three models, while substantially outperforming existing KV compression methods in most settings. On Qwen3.5-4B with 4x compression, measured prefill and decode timings yield an estimated throughput gain of up to 3.5x under static batching, combining faster attention with a larger batch in memory.",
+        "url": "http://arxiv.org/abs/2612.00550v1",
+        "published_date": "2026-11-30T23:34:22+00:00",
+        "updated_date": "2026-11-30T23:34:22+00:00",
+        "categories": [
+            "cs.CL"
+        ],
+        "authors": [
+            "Yaosheng Fu"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Trainable attention mechanism with non-uniform KV cache compression",
+        "data_sources": "Not specified (general AI/ML application)",
+        "alpha_potential": "Potential indirect benefits by improving efficiency of LLM-based trading agents, but no direct financial signal generation",
+        "tags": [
+            "Transformers",
+            "KV compression",
+            "Long-context AI"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "PE-SHAP: Causally Interpretable Path-Wise Shapley Explanations",
+        "summary": "Shapley value-based explanations are widely used to attribute model predictions, but standard variants capture associative rather than causal relationships. Recent causally informed Shapley methods add a path-wise decomposition, but PW-SHAP's per-path values are built from conditional contrasts and need not add up to a total. We propose PE-SHAP, a Shapley-inspired path-wise decomposition built on the portion-eliminated effect. Per-mediator values sum to the portion of the effect eliminated by fixing all mediators at every sample; this total aggregates to the Natural Indirect Effect at the population level when the pre-treatment inputs are independent of the mediators under the reference intervention, and the value of a block of mediators matches the Path-Specific Effect of its path under additive separability and path exclusivity. We validate PE-SHAP analytically and through Monte-Carlo experiments on synthetic SCMs with known path effects, and demonstrate it on real-world fairness case studies using the German Credit and COMPAS datasets.",
+        "url": "http://arxiv.org/abs/2612.00527v1",
+        "published_date": "2026-11-30T23:16:43+00:00",
+        "updated_date": "2026-11-30T23:16:43+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Maksym Buleshnyi",
+            "Joshua R. Loftus",
+            "Sakina Hansen"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Shapley-inspired path-wise decomposition built on the portion-eliminated effect for causal interpretation of model predictions",
+        "data_sources": "Synthetic SCMs, German Credit dataset, COMPAS dataset",
+        "alpha_potential": "Potential for interpreting and validating causal relationships in financial models, but limited direct application to generating trading signals",
+        "tags": [
+            "Causal Inference",
+            "Model Interpretation",
+            "Shapley Values",
+            "Fairness"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Coherent Amortized Evidence Synthesis for Hierarchical Bayesian Models",
+        "summary": "Hierarchical Bayesian inference often requires repeating expensive integrations over group-specific local parameters whenever data groups are added, removed, or recombined, or when hyperpriors are revised. This paper introduces Coherent Amortized Marginal Evidence Learning (CAMEL), a framework that preserves and reuses group-level calculations by learning a finite-dimensional basis expansion of each group's log integrated likelihood (group evidence) modulo additive constants. CAMEL maps each group to a coefficient vector; these vectors aggregate strictly through vector addition, enabling exact batch or sequential group addition, leave-one-out group deletion, partition merging, and hyperprior updates without re-evaluating neural encoders or recomputing lower-level integrals. We characterize the information required for exact posterior reconstruction, proving that identifying the group log integrated likelihood up to an additive constant is necessary and sufficient for exact reanalysis under arbitrary admissible hyperpriors. To manage how approximation errors accumulate across many groups, we provide asymptotic theoretical assurances based on hyperparameter score gradients, establishing conditions under which the approximate hyperposterior converges in total variation to the exact hyperposterior with an identical Bernstein-von Mises limit. Empirical evaluations on replicated spatial Gaussian processes and agricultural uniformity trial applications demonstrate that CAMEL accurately recovers exact hyperposteriors and preserves downstream inferences under flexible model and data reanalyses.",
+        "url": "http://arxiv.org/abs/2612.02128v1",
+        "published_date": "2026-12-01T16:10:11+00:00",
+        "updated_date": "2026-12-01T16:10:11+00:00",
+        "categories": [
+            "stat.ME",
+            "cs.LG",
+            "math.ST",
+            "stat.CO",
+            "stat.ML"
+        ],
+        "authors": [
+            "Tomoya Wakayama",
+            "Sudipto Banerjee"
+        ],
+        "relevance_score": 3,
+        "core_methodology": "Coherent Amortized Marginal Evidence Learning (CAMEL) for efficient hierarchical Bayesian inference",
+        "data_sources": "Spatial Gaussian processes and agricultural uniformity trial data (not financial data)",
+        "alpha_potential": "Potential for improving Bayesian modeling efficiency in financial contexts, but no direct trading application demonstrated",
+        "tags": [
+            "Bayesian Inference",
+            "Hierarchical Models",
+            "Computational Efficiency"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams",
+        "summary": "Decentralized science proposes to organize research on public blockchains, so that anyone can fund a project, inspect the rules that govern its assets, and verify its history. Such a project needs an account that can hold assets, act on its behalf and pass intact to new owners. No existing account type combines these with a verifiable link to the project's offchain data, and none gives the artificial intelligence (AI) agents that increasingly carry out research a scoped, revocable and attributable place in a project. We present the Onchain Lab, a smart account bound to a non-fungible token (NFT). Its address is the project's permanent identity, and its controller is the NFT's current owner. Each Lab is an ERC-6551 token-bound account, an ERC-4337 smart account and an ERC-7579 modular account whose modules install only under ERC-7484 attestation. A registry anchors offchain data identities to the account through co-attestation by two independent parties. An onchain role system admits humans and AI agents to a Lab's team. Agents join through an OAuth 2.1 and Model Context Protocol flow that ends in an onchain role grant, their writes are attributed to them, and they pay from owner-funded budgets. We follow one handover of a project between two teams to show what a transfer changes: control of the account moves with the NFT, the data link persists, and an agent's access ends when the person who granted it loses authority. The account contracts were audited and have been live on Base mainnet since June 2026. We describe the design, the security model and the deployed system, and compare its gas cost with two widely used account systems.",
+        "url": "http://arxiv.org/abs/2612.02549v1",
+        "published_date": "2026-12-01T14:25:03+00:00",
+        "updated_date": "2026-12-01T14:25:03+00:00",
+        "categories": [
+            "cs.CR",
+            "cs.AI",
+            "cs.DC"
+        ],
+        "authors": [
+            "Phillip Lee",
+            "Vladimir Demidov",
+            "Manuel Meinert",
+            "Nour Karoui",
+            "Tom Ploem",
+            "María Sanmartín",
+            "Lukas Weidener",
+            "Kevin Noessler"
+        ],
+        "relevance_score": 3,
+        "core_methodology": "Smart account bound to NFTs for decentralized research teams, incorporating AI agents with scoped, revocable access",
+        "data_sources": "Blockchain data, specifically onchain interactions and NFT ownership",
+        "alpha_potential": "Limited direct alpha potential as it focuses more on research team coordination than trading signals or market inefficiencies",
+        "tags": [
+            "blockchain",
+            "AI agents",
+            "NFT"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "The Price of Imperfect Process Rewards: Bias Floors and Finite-Budget Reversals",
+        "summary": "A learned process reward model (PRM) provides feedback at each step, whereas its reward estimates may be inaccurate, which can lead to suboptimal policies. We compare policy learning from a fixed PRM with learning from unbiased outcome feedback under the same downstream rollout budget. On task families where the PRM preserves most preferences, we establish a reversal through matching bounds: process feedback has lower minimax regret at small positive budgets, while outcome feedback has lower minimax regret at large budgets. With an unknown transition model, the minimax regret of the process learner decreases toward an exact bias floor. Our lower bound accounts for the transition estimation error, establishing the reversal even when actions have an arbitrarily small effect on transition probabilities. In the known-transition family, for trajectories of $H$ steps, the crossover budget scales as $Θ(H^2/b^2)$ for the largest process regret $b$ over a range of per-stage reward gap. For finite tabular MDPs with compact convex occupancy sets, we give exact bounds on the loss in cumulative true reward under policy comparisons with a specified tolerance in PRM value. These bounds account for potential shaping and reward scale, and policy constraints can make these class-specific certificates arbitrarily smaller than the corresponding global STARC guarantees. For a weighted combination of process and outcome rewards, the bias term in the regret bound is proportional to the PRM weight. Our tabular experiments vary PRM accuracy at a fixed true reward, examining how horizon length and transition estimation affect policy regret.",
+        "url": "http://arxiv.org/abs/2612.01277v1",
+        "published_date": "2026-12-01T08:41:28+00:00",
+        "updated_date": "2026-12-01T08:41:28+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.AI"
+        ],
+        "authors": [
+            "Yunhe Li",
+            "Yuke Wang",
+            "Mengzhe Ruan",
+            "Hao Shi",
+            "Congliang Chen",
+            "Linqi Song"
+        ],
+        "relevance_score": 3,
+        "core_methodology": "Comparison of policy learning from imperfect process reward models (PRM) versus unbiased outcome feedback in reinforcement learning settings.",
+        "data_sources": "Not specified, but likely synthetic or simulated data for MDP experiments.",
+        "alpha_potential": "Limited direct alpha potential; more relevant to theoretical RL than practical trading strategies.",
+        "tags": [
+            "Reinforcement Learning",
+            "Policy Learning",
+            "Process Reward Models"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "MobSys1-Bench: Benchmarking Decision Models for Next-Location Prediction",
+        "summary": "Next-location prediction is usually addressed by sequence models trained for one city or by large language models (LLMs) that generate the answer token by token. System One decision models offer a third route. Given a state and a finite set of keyed options, they return a probability for every option in a single forward pass, which suits the choice step of a predictor that first retrieves candidate places and then picks one. No benchmark yet measures how well they make this choice. We introduce MobSys1-Bench, 54,177 decisions built from Foursquare check-ins in New York and Tokyo (MobSys1-Semantic) and YJMob100K grid trajectories (MobSys1-Geo). Each decision offers K places retrieved from four sources estimated on training data only, plus a ''new or unseen place'' option that is correct whenever retrieval misses the true destination. We evaluate 17 decision models zero-shot against seven untrained heuristics. With K = 20, the best models rank the true place first in 42.9% (MobSys1-Semantic) and 63.1% (MobSys1-Geo) of the decisions where it is an option, ahead of every heuristic, especially on moves that do not follow from the current place. They rarely abstain, picking the unseen option in at most 16.7% of MobSys1-Semantic decisions although it is correct in 39.4%, yet their probability for it separates these decisions (AUROC 0.61-0.72). A threshold fitted in New York and applied unchanged to Tokyo raises top-1 accuracy by 9.0-24.4 percentage points. Decision models are thus effective rankers, and the open problems are retrieval recall and calibrated abstention. We release the benchmark and the evaluation code.",
+        "url": "http://arxiv.org/abs/2612.01275v1",
+        "published_date": "2026-12-01T08:41:16+00:00",
+        "updated_date": "2026-12-01T08:41:16+00:00",
+        "categories": [
+            "cs.AI"
+        ],
+        "authors": [
+            "Ciro Beneduce",
+            "Bruno Lepri",
+            "Massimiliano Luca"
+        ],
+        "relevance_score": 3,
+        "core_methodology": "System One decision models for next-location prediction using sequence models and large language models (LLMs) to rank candidate places.",
+        "data_sources": "Foursquare check-ins in New York and Tokyo (MobSys1-Semantic) and YJMob100K grid trajectories (MobSys1-Geo).",
+        "alpha_potential": "Limited direct applicability to trading; potential indirect use in location-based sentiment analysis or foot traffic prediction for retail stocks.",
+        "tags": [
+            "next-location prediction",
+            "decision models",
+            "sequence models"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "The instance-dependent price of certified Lipschitz optimization",
+        "summary": "We determine, instance by instance, how many evaluations are needed to certify an $\\varepsilon$-maximizer of a function $f$ on $[0,1]^d$ with a known Lipschitz bound $L$. Without noise and with $\\mathrm{Lip}(f)<L$, every certified algorithm needs at least $L^d\\int(\\max f-f+\\varepsilon)^{-d}/K_d(\\mathrm{Lip}(f)/L)-1$ evaluations; for $d\\ge2$ this removes the logarithmic factor of the lower bound of Bachoc, Cesari and Gerchinovitz, and $K_d$ cannot be improved uniformly over functions with a given $\\mathrm{Lip}(f)$. With Gaussian noise and $\\mathrm{Lip}(f)<L$, every $(\\varepsilon,γ)$-PAC algorithm needs of the order of $σ^2\\log(1/γ)L^dJ_\\varepsilon$ evaluations, $J_\\varepsilon:=\\int(\\max f-f+\\varepsilon)^{-(d+2)}$. As $γ\\to0$ the optimal constant is, for every $\\varepsilon<L/2$, the value $T^\\ast_\\varepsilon(f)$ of a sampling game; $T^\\ast_\\varepsilon(f)\\asympσ^2L^dJ_\\varepsilon$ if $\\mathrm{Lip}(f)<L$, and $T^\\ast_\\varepsilon(f)/(σ^2L^dJ_\\varepsilon)\\to(d+1)(d+2)/2^d$ as $\\varepsilon\\to0$ when $f$ is continuously differentiable near its maximizers and these are interior. For small $\\varepsilon$, the condition $\\mathrm{Lip}(f)<L$ can be replaced by a slope margin near the maximizers; with noise, in dimension one it can be dropped, with a small absolute constant, but not in higher dimension. An anytime tree search attains $σ^2[\\log(1/γ)+O(\\log\\log(L/\\varepsilon))]L^dJ_\\varepsilon+L^d\\int(\\max f-f+\\varepsilon)^{-d}$ up to constants, with high probability, and in expectation when run with parallel restarts.",
+        "url": "http://arxiv.org/abs/2612.00986v1",
+        "published_date": "2026-12-01T05:13:06+00:00",
+        "updated_date": "2026-12-01T05:13:06+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG",
+            "math.OC",
+            "math.ST"
+        ],
+        "authors": [
+            "Ruiqi Zhao"
+        ],
+        "relevance_score": 3,
+        "core_methodology": "Lipschitz optimization with instance-dependent evaluation bounds, both in noiseless and noisy scenarios",
+        "data_sources": "Theoretical function optimization on [0,1]^d domain with known Lipschitz bounds and Gaussian noise",
+        "alpha_potential": "Limited direct applicability to trading; potential theoretical value for optimization problems in high-dimensional spaces",
+        "tags": [
+            "Lipschitz optimization",
+            "PAC learning",
+            "function optimization",
+            "Gaussian noise"
+        ],
+        "_low_priority": true
+    }
+]
