@@ -1,0 +1,28 @@
+[
+    {
+        "title": "Manifold-Weighted Neural Networks",
+        "summary": "We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds. The nonlinear matrix manifolds considered here arise as orbits of classical Lie group actions and are embedded in an ambient space of matrices. We present a catalog of such manifolds, one that includes many well-known manifolds in geometry and physics, and that is complete in a qualified sense, namely, if one desires closed-form expressions for Riemannian optimization. Our manifolds are embedded as smooth submanifolds of $\\mathbb{R}^{d \\times k}$, and equipped with a Lie group action that leads to closed-form expressions in terms of standard matrix functions and matrix decompositions. We emphasize that only such matrix submanifolds, but not matrix quotient manifolds, may serve as weight space for a neural network. Our centerpiece is a universal approximation theorem: For any manifold $\\mathcal{M}$ in our catalog, real-valued $\\mathcal{M}$-weighted ReLU networks with residual connections are $L^p(K)$-universal for every compact $K$ and every $p\\in [1,\\infty)$. To prove this, we introduce two sufficient conditions corresponding to distinct approximation constructions; universality follows from verifying one or the other for each $\\mathcal{M}$ in our catalog. We also show that residual connections are generally indispensable for universality, i.e., manifold-weighted ResNets are generally universal, but manifold-weighted MLPs are generally not.",
+        "url": "http://arxiv.org/abs/2612.07950v1",
+        "published_date": "2026-12-04T18:44:29+00:00",
+        "updated_date": "2026-12-04T18:44:29+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.NE"
+        ],
+        "authors": [
+            "Junyu Ren",
+            "Lek-Heng Lim"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Neural networks with weight matrices constrained to specific matrix manifolds, leveraging Lie group actions and Riemannian optimization for improved learning dynamics.",
+        "data_sources": "Not explicitly mentioned, but applicable to any numerical data, including financial time series or structured market data.",
+        "alpha_potential": "Potential for improved feature extraction and learning in complex financial time series due to the structured weight constraints, though direct trading applications are not yet explored.",
+        "tags": [
+            "Manifold Learning",
+            "Neural Networks",
+            "Riemannian Optimization",
+            "Deep Learning"
+        ],
+        "_low_priority": true
+    }
+]
