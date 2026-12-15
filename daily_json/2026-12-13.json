@@ -1,0 +1,199 @@
+[
+    {
+        "title": "L2Ofor2SP: Learning-to-Optimize for Two-stage Stochastic Programs with Continuous Recourse",
+        "summary": "We propose a learning framework for families of two-stage stochastic programs (2SP) with binary first-stage decisions and continuous recourse. Rather than fitting the recourse value at sampled decisions, a graph neural network predicts either a score for each first-stage variable or a (possibly infeasible) solution. The framework then obtains a decision by optimizing a surrogate objective with these scores over the original first-stage feasible set (score-based policy) or by projecting the solution onto that set (direct policy); for binary variables, both reduce to a linear objective over the original first-stage variables and constraints. The policies are trained with an objective-based loss, which requires no labels, or with an imitation-based loss. Each 2SP instance is represented using a bipartite graph whose size does not depend on the number of scenarios. On stochastic capacitated facility-location and mine-planning instances with up to 25 times more first-stage variables and 50 times more scenarios than in training, both versions in general outperform the best variant of Benders decomposition, the expected-value problem, and an amortized extension of Neur2SP, a state of the art machine learning method. In particular, the score-based policy trained with the objective-based loss is 1005 (facility location) and 123 (mine planning) times faster than Benders decomposition; its decisions are within 0.2% of it on facility location, against 3.4% for the expected-value solution, and have the smallest average shortfall on mine planning: 8.1%, against 14.5% for the expected-value solution and 22.6% for Neur2SP, which are also 166 and 52 times slower, respectively.",
+        "url": "http://arxiv.org/abs/2612.18998v1",
+        "published_date": "2026-12-11T18:48:56+00:00",
+        "updated_date": "2026-12-11T18:48:56+00:00",
+        "categories": [
+            "math.OC",
+            "cs.LG"
+        ],
+        "authors": [
+            "Lidiia Shchichko",
+            "Satyaveer S. Chauhan",
+            "Erick Delage",
+            "Roussos Dimitrakopoulos"
+        ],
+        "relevance_score": 7,
+        "core_methodology": "A learning framework using graph neural networks (GNNs) to predict scores or solutions for two-stage stochastic programs (2SP) with binary first-stage decisions and continuous recourse. The framework optimizes a surrogate objective or projects solutions onto feasible sets, trained with objective-based or imitation-based loss.",
+        "data_sources": "Not explicitly mentioned, but implied to be synthetic or domain-specific datasets (e.g., facility-location and mine-planning instances) with binary and continuous variables.",
+        "alpha_potential": "Potential for portfolio optimization and dynamic decision-making under uncertainty, especially in scenarios requiring binary decisions with continuous adjustments. The methodology could be adapted for trading strategies involving binary choices (e.g., entry/exit signals) with continuous position sizing.",
+        "tags": [
+            "Graph Neural Networks",
+            "Stochastic Programming",
+            "Portfolio Optimization",
+            "Decision Making"
+        ],
+        "title_cn": "L2Ofor2SP：针对具有连续追索的两阶段随机规划的学习优化方法",
+        "summary_cn": "本文提出了一种学习框架，利用图神经网络（GNN）预测两阶段随机规划（2SP）中二元第一阶段决策的评分或解。该框架通过优化替代目标或投影到可行集来训练，无需标签，适用于交易策略中的二元决策（如进出场信号）和连续头寸调整。实验表明，其在速度和决策质量上显著优于传统方法，具有在组合优化和动态决策中的潜在应用价值。"
+    },
+    {
+        "title": "Stochastic Subspace Descent Algorithms for Non-Convex Black-Box Optimization",
+        "summary": "We consider smooth stochastic non-convex optimization problems in which the objective is the expected loss associated with the output of a black-box system. Such problems arise in machine learning, simulation-based design and parameter estimation, where gradients are unavailable and system evaluations are expensive. Local generative surrogates provide approximate gradients, but learning them in the full parameter space can require many evaluations. To address this issue, we put forth two surrogate-based stochastic subspace descent algorithms, SSD-STORM and SSD-AdaSTORM, that combine local learning in random subspaces with recursive variance reduction. A key ingredient is the construction of a common surrogate around two successive iterates, which provides the coupled gradient estimates required by the momentum update. Under smoothness and surrogate-gradient assumptions, we establish iteration complexities of $\\tilde{\\mathcal{O}}(α/ε^2+ασ/ε^3)$ and $\\mathcal{O}(α/ε^3)$, respectively, for obtaining $\\mathbb{E}\\|\\nabla f(\\hat{\\mathbf{x}})\\|\\leqε$, where $α=d/\\ell$ is the ratio of the ambient dimension to the sampled-subspace dimension and $σ^2$ is the reduced-gradient variance parameter. The adaptive variant does not require bounded gradients or prior knowledge of the smoothness and variance constants. Numerical experiments on synthetic and real-world benchmarks demonstrate improved target attainment and simulator-evaluation efficiency over the considered baselines.",
+        "url": "http://arxiv.org/abs/2612.18971v1",
+        "published_date": "2026-12-11T18:32:33+00:00",
+        "updated_date": "2026-12-11T18:32:33+00:00",
+        "categories": [
+            "math.OC",
+            "cs.LG",
+            "stat.ML"
+        ],
+        "authors": [
+            "Ayan Kumar Dutta",
+            "Ketan Rajawat"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "Stochastic subspace descent algorithms for non-convex optimization using local generative surrogates and variance reduction techniques",
+        "data_sources": "Synthetic and real-world benchmarks, applicable to expensive-to-evaluate black-box systems",
+        "alpha_potential": "Potential for optimizing parameters in complex trading models where gradient information is unavailable, especially in high-dimensional settings",
+        "tags": [
+            "non-convex optimization",
+            "stochastic methods",
+            "black-box optimization",
+            "variance reduction"
+        ],
+        "title_cn": "用于非凸黑盒优化的随机子空间下降算法",
+        "summary_cn": "该论文提出了两种基于局部生成代理的随机子空间下降算法（SSD-STORM和SSD-AdaSTORM），通过结合随机子空间学习和递归方差缩减技术，有效解决了梯度不可得、系统评估昂贵的非凸优化问题。在量化交易中，该方法可应用于复杂交易模型的高维参数优化，特别是动量策略和投资组合优化的参数调优领域，但对实时交易系统的直接应用需结合具体场景验证效果。"
+    },
+    {
+        "title": "Best Arm Identification with Biased Contexts",
+        "summary": "We study active mitigation of selection bias in statistical learning. That is sequential maximization over a set $\\mathcal{A}$ of the expectation of a reward function $R(a,X)$ w.r.t. a r.v. $X$ drawn from a target distribution $P_T$ possibly different from the (supposedly dominating) source distribution $P_S$ under which rewards are observed. The importance function $dP_T/dP_S(x)$ with which the sequentially observed biased rewards should be ideally weighted being unknown in practice, auxiliary information is assumed to be available in the form of known moments of the target distribution $P_T$ for debiasing purposes. In the batch setting, this problem has already been studied and can be solved under certain conditions in two successive steps: 1) identify a weight function so as to approximate the moments 2) maximize the resulting (empirical version of the) weighted reward. In the active setting, if the problem boils down to identifying the best arm in a stochastic multi-armed bandit (MAB) model, the presence of selection bias strongly affects the complexity of the sequential optimization problem and requires the development of a new algorithmic approach, as we show here. In a fixed confidence setting, we introduce a novel notion of complexity, which accounts for the balance between arm evaluation and (parametric) weight function estimation, establish lower bounds and propose an algorithm proved to be near optimal. Theoretical guarantees are backed up by numerical results.",
+        "url": "http://arxiv.org/abs/2612.18944v1",
+        "published_date": "2026-12-11T18:11:39+00:00",
+        "updated_date": "2026-12-11T18:11:39+00:00",
+        "categories": [
+            "stat.ML",
+            "cs.LG"
+        ],
+        "authors": [
+            "James Cheshire",
+            "Stephan Clémençon"
+        ],
+        "relevance_score": 6,
+        "core_methodology": "The paper introduces a novel algorithmic approach for best arm identification in stochastic multi-armed bandit (MAB) models under selection bias. It addresses the problem by weighting observed rewards to approximate the target distribution, balancing arm evaluation with weight function estimation.",
+        "data_sources": "The methodology is general and could be applied to financial data where rewards are observed under biased conditions, e.g., historical trading data with selection bias or simulated market environments.",
+        "alpha_potential": "The approach could be adapted to portfolio optimization and factor investing by identifying the best-performing assets or factors under biased historical data, potentially uncovering alpha by correcting for selection bias.",
+        "tags": [
+            "Stochastic Bandits",
+            "Selection Bias",
+            "Portfolio Optimization",
+            "Factor Investing"
+        ],
+        "title_cn": "带偏置上下文的最佳臂识别",
+        "summary_cn": "该论文提出了一种在存在选择偏置的随机多臂老虎机模型中识别最佳臂的新算法。其核心是通过权重修正观测奖励以逼近目标分布，平衡臂评估与权重函数估计。在金融领域，该方法可用于纠正历史交易数据中的选择偏置，优化资产组合或因子选择，具有潜在的alpha挖掘价值。"
+    },
+    {
+        "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+        "summary": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
+        "url": "http://arxiv.org/abs/2612.19026v1",
+        "published_date": "2026-12-11T18:58:44+00:00",
+        "updated_date": "2026-12-11T18:58:44+00:00",
+        "categories": [
+            "cs.MA",
+            "cs.AI"
+        ],
+        "authors": [
+            "Dheeraj Vattikonda",
+            "Michael Noukhovitch",
+            "Haolun Wu",
+            "Quan Shi",
+            "Aaron Courville",
+            "Christopher Pal",
+            "Siva Reddy",
+            "Laurent Charlin",
+            "Victor Barres",
+            "Emiliano Penaloza"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Multi-agent interaction simulation in agentic economies, focusing on symmetric and asymmetric settings to study Pareto trade-offs",
+        "data_sources": "Simulated market environments with autonomous agents representing users and providers",
+        "alpha_potential": "Limited direct alpha potential; focuses on understanding agent interactions rather than identifying market inefficiencies",
+        "tags": [
+            "multi-agent systems",
+            "market simulations",
+            "agentic economies"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Stein-Bregman Transport: A Unified Theory of Diffusion, Inductive Moment Matching and Drifting",
+        "summary": "Diffusion models, inductive moment matching (IMM), and drifting models train generators that take many steps, a few steps, or one step. We formulate a Stein-Bregman transport family with three coordinates: the inductive horizon $γ$, the density-power exponent $α\\in[0,1]$ spanning maximum mean discrepancy ($α=0$) to smoothed Kullback-Leibler divergence ($α=1$), and the field evaluation law. Forward and reverse Stein identities show that raw-sample evaluation folds an order-$k^\\ast$ hidden mismatch into a degree-at-most-one field of size $σ^{-2\\lfloor k^\\ast/2\\rfloor}$, whereas noise injection yields exact Wasserstein gradient flows for every $α$. Exact Gaussian and asymptotic Laplacian weight-collapse laws impose a $d^{-\\lfloor k^\\ast/2\\rfloor}$ fixed-state local-SNR barrier across exponents, horizons, subspaces, and multi-step averages, while aligned encoders can reduce this order via Hermite projection. The squared Wasserstein error $W_2^2$ of coupled regression scales between $γ^4$ and $γ^2$, and restart sampling stabilizes errors when step gains contract. These results motivate Wiener Bregman-Stein (WBS) transport. Matched neural benchmarks across all five paradigms (2D, high-dimensional hidden structure, and $16\\times16$ digits) verify horizon, encoder-collapse, and restart predictions. On CIFAR-10, the calibrated feature-space update reaches one-step FID 18.3 at $α=1$, compared with 28.9 for legacy drifting in a separate campaign; a matched control shows a precision-recall trade-off when the exponent is lowered to $α=0.5$.",
+        "url": "http://arxiv.org/abs/2612.18959v1",
+        "published_date": "2026-12-11T18:23:18+00:00",
+        "updated_date": "2026-12-11T18:23:18+00:00",
+        "categories": [
+            "cs.LG",
+            "stat.ML"
+        ],
+        "authors": [
+            "Rui Wang"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Stein-Bregman transport theory unifying diffusion models, inductive moment matching, and drifting models",
+        "data_sources": "Benchmark datasets including 2D, high-dimensional hidden structure, 16×16 digits, and CIFAR-10",
+        "alpha_potential": "Potential for improved feature-space updates and error stabilization in generative models, but direct trading applications unclear",
+        "tags": [
+            "diffusion models",
+            "Wasserstein gradient flows",
+            "generative models"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
+        "summary": "Agentic intelligence has emerged as a promising paradigm for distributed environments, offering autonomous and adaptive decision-making capabilities. However, there is still a research gap in the literature regarding how agentic intelligence can be systematically operationalized, orchestrated, and evaluated with edge computing, which provides low-latency and context-aware intelligent services in distributed environments. This study aims to fill this gap by providing a lifecycle-focused and system-level examination of agentic intelligence at the edge. Throughout the study, system capabilities, lifecycle stages, orchestration strategies, edge-specific constraints, resilience mechanisms, and evaluation approaches are analyzed in relation to research questions. Based on this analysis, a lifecycle-driven taxonomy is presented that structures agentic intelligence across seven lifecycle phases: instantiation, deployment, runtime operation, adaptation, migration, resilience and recovery, and retirement. Furthermore, the impact of constraints such as edge-based latency, energy limitations, and intermittent connectivity on agentic decision cycles is highlighted. Finally, the open research gaps in scalable orchestration, constraint-aware autonomy, and reliable governance are summarized by identifying limitations in current evaluation practices. Overall, this provides a reference for future research into understanding agentic intelligence design and operation in edge environments, and highlights research gaps.",
+        "url": "http://arxiv.org/abs/2612.18928v1",
+        "published_date": "2026-12-11T18:01:24+00:00",
+        "updated_date": "2026-12-11T18:01:24+00:00",
+        "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.DC",
+            "cs.NI"
+        ],
+        "authors": [
+            "Suhib Bani Melhem",
+            "Muhammed Golec",
+            "Abdulmalik Alwarafy",
+            "Yaser Khamayseh"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Lifecycle-focused and system-level examination of agentic intelligence in edge computing environments, including orchestration strategies and resilience mechanisms.",
+        "data_sources": "Not directly specified, but implicitly involves edge computing environments and distributed systems data.",
+        "alpha_potential": "Limited direct alpha potential; focuses on system-level challenges in distributed environments rather than financial markets. Potential indirect applications in latency-sensitive trading systems.",
+        "tags": [
+            "agentic intelligence",
+            "edge computing",
+            "distributed systems",
+            "autonomous decision-making"
+        ],
+        "_low_priority": true
+    },
+    {
+        "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+        "summary": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
+        "url": "http://arxiv.org/abs/2612.19031v1",
+        "published_date": "2026-12-11T18:59:07+00:00",
+        "updated_date": "2026-12-11T18:59:07+00:00",
+        "categories": [
+            "cs.MA",
+            "cs.AI"
+        ],
+        "authors": [
+            "Yining Yuan",
+            "Weiru Liu",
+            "Nirav Ajmeri"
+        ],
+        "relevance_score": 2,
+        "core_methodology": "Comparison of centralized and decentralized sanctioning regimes in multi-agent systems for norm internalization",
+        "data_sources": "Simulated multi-agent environments (no real-world financial data)",
+        "alpha_potential": "Minimal - theoretical exploration of agent learning under different enforcement regimes with no direct financial application",
+        "tags": [
+            "multi-agent systems",
+            "reinforcement learning",
+            "norm internalization"
+        ],
+        "_low_priority": true
+    }
+]
