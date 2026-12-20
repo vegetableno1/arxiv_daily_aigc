@@ -1,0 +1,57 @@
+[
+    {
+        "title": "Fast Local Graph Clustering via $\\ell_1$ Diffusion",
+        "summary": "Local graph clustering aims to find the cluster around one or more seed nodes without processing the entire graph. When nodes carry side information, such as attributes, labels, or metadata, existing methods commonly incorporate it by reweighting the graph before running a flow-based diffusion. Such an approach of incorporating side information improves clustering quality, but the diffusion estimation still requires an iterative solver.\n  We propose a faster alternative that uses a lightweight classifier to estimate node-level cluster-membership scores. Combined with the graph topology, these scores define a prior over which edges are likely to lie within the target cluster. Rather than fixing the edge diffusion strengths, we optimize them jointly with the flow under this prior. Eliminating these strengths yields a weighted $\\ell_1$ diffusion whose edge costs define a shortest-path metric. In the single-seed, uniform-capacity setting, the resulting cluster is a metric ball around the seed.\n  This new characterization yields a simple algorithm: convert the scores into edge lengths and run a dynamically stopped single- or multi-source Dijkstra search until the optimal metric-ball boundary is found. A uniform prior gives a topology-only special case, and exact recovery holds whenever the induced metric separates the target cluster. Across $10$ real-world attributed graphs, our method achieves an average $F_1$ gain of $6.4$ points and an average speedup of $8.9\\times$ over cut-based and flow-diffusion baselines.",
+        "url": "http://arxiv.org/abs/2612.29304v1",
+        "published_date": "2026-12-17T18:14:37+00:00",
+        "updated_date": "2026-12-17T18:14:37+00:00",
+        "categories": [
+            "cs.SI",
+            "cs.LG"
+        ],
+        "authors": [
+            "Malika Satayeva",
+            "Meher Chaitanya Pindiprolu",
+            "Aristides Gionis"
+        ],
+        "relevance_score": 5,
+        "core_methodology": "The paper proposes a method for local graph clustering that uses a lightweight classifier to estimate node-level cluster-membership scores, combined with graph topology to define a prior over edges likely to lie within the target cluster. The method optimizes edge diffusion strengths jointly with the flow under this prior, resulting in a weighted ℓ1 diffusion whose edge costs define a shortest-path metric. The algorithm converts scores into edge lengths and runs a dynamically stopped Dijkstra search to find the optimal metric-ball boundary.",
+        "data_sources": "The paper evaluates the method on 10 real-world attributed graphs, which may include financial networks, social networks, or other complex systems with side information (e.g., attributes, labels, or metadata).",
+        "alpha_potential": "The method could be adapted for financial applications such as identifying clusters of correlated assets or detecting anomalies in market microstructure data. The speed and efficiency improvements over baseline methods may allow for real-time or near-real-time processing of large financial graphs.",
+        "tags": [
+            "Graph Clustering",
+            "Shortest-Path Metric",
+            "Dijkstra Search",
+            "Attributed Graphs"
+        ],
+        "title_cn": "基于ℓ1扩散的快速局部图聚类",
+        "summary_cn": "本文提出了一种高效的局部图聚类方法，通过轻量级分类器估计节点级聚类成员分数，并结合图拓扑优化扩散强度。该方法在10个真实属性图上实现了平均6.4分的F1提升和8.9倍的速度提升。在金融领域，可应用于资产相关性聚类或市场微观结构异常检测，特别适合需要实时处理的大规模金融图数据。"
+    },
+    {
+        "title": "ReAdam: Reformulating Adam for Low-bit Quantization",
+        "summary": "Adaptive optimizers like Adam are very effective for model training, adaptively adjusting the learning rate for each learnable parameter using first- and second-order gradient statistics. However, storing these moments substantially increases the memory footprint. Existing memory-efficient optimizers aim at preserving Adam's optimizer state representation and quantizing the first- and second-order moments independently. However, these raw moments are unbounded and prone to outliers, thus requiring more elaborate and memory-intensive quantization schemes. We pose a different question: instead of improving how Adam's existing optimizer state can be quantized, can the optimizer state itself be reparameterized to be more amenable to quantization? To this end, we derive a new scale-normalized reformulation of Adam in ReAdam by separating the optimizer state into (i) a gradient scale and (ii) a normalized quantity corresponding directly to Adam's effective update. We establish that the square root of the second moment is a particularly effective choice for the scale. ReAdam is an equivalent reformulation of Adam using these two new optimizer coordinates, that are much more compression-friendly compared to the raw moments of Adam. ReAdam performs on par with existing low-bit optimizers across multiple benchmarks and modalities (text, speech, and vision), while also reducing optimizer-state memory usage by 5.3% (relative). Code for ReAdam is available here: https://github.com/Darshan7575/bitsandbytes.",
+        "url": "http://arxiv.org/abs/2612.29311v1",
+        "published_date": "2026-12-17T18:18:16+00:00",
+        "updated_date": "2026-12-17T18:18:16+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.AI"
+        ],
+        "authors": [
+            "Darshan Prabhu",
+            "Dan Jurafsky",
+            "Preethi Jyothi"
+        ],
+        "relevance_score": 4,
+        "core_methodology": "Reformulates Adam optimizer into a scale-normalized version (ReAdam) to improve quantization efficiency for low-bit optimization.",
+        "data_sources": "Benchmarks across text, speech, and vision modalities (no specific financial data mentioned).",
+        "alpha_potential": "Potential indirect benefit for quant finance through memory-efficient optimization of trading models, but no direct trading application demonstrated.",
+        "tags": [
+            "Low-bit Quantization",
+            "Optimizer Efficiency",
+            "AI Training",
+            "Memory Optimization"
+        ],
+        "_low_priority": true
+    }
+]
